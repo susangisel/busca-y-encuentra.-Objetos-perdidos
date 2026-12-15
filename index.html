@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Objetos Perdidos Escolar</title>
+  <meta name="theme-color" content="#2563eb" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="no-referrer">
+  <style>
+    :root { --primary: #2563eb; --bg: #f1f5f9; --card: #ffffff; --text: #0f172a; --danger: #dc2626; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 80px; }
+    header { background: var(--primary); color: white; padding: 16px; text-align: center; font-weight: bold; font-size: 1.2rem; position: sticky; top: 0; z-index: 10; }
+    .container { max-width: 500px; margin: 0 auto; padding: 16px; }
+    .card { background: var(--card); border-radius: 16px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 16px; }
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin-top: 12px; margin-bottom: 4px; color: #334155; }
+    input, select, textarea { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 1rem; }
+    .btn { width: 100%; background: var(--primary); color: white; border: none; padding: 14px; border-radius: 12px; font-size: 1rem; font-weight: bold; margin-top: 16px; cursor: pointer; }
+    .btn-danger { background: var(--danger); }
+    .btn-small { width: auto; padding: 8px 12px; font-size: 0.85rem; margin-top: 10px; }
+    .preview-img { width: 100%; max-height: 200px; object-fit: cover; border-radius: 10px; margin-top: 8px; display: none; }
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: bold; }
+    .perdido { background: #fee2e2; color: #b91c1c; }
+    .encontrado { background: #dcfce7; color: #15803d; }
+    .nav { position: fixed; bottom: 0; left: 0; right: 0; background: white; display: flex; border-top: 1px solid #e2e8f0; height: 65px; }
+    .nav button { flex: 1; background: none; border: none; font-size: 0.9rem; font-weight: 600; color: #64748b; cursor: pointer; }
+    .nav button.active { color: var(--primary); }
+    .hidden { display: none; }
+    .notice { font-size: 0.82rem; color: #475569; background: #eff6ff; padding: 10px; border-radius: 10px; }
+    .error { font-size: 0.85rem; color: #b91c1c; margin-top: 6px; min-height: 18px; }
+  </style>
+</head>
+<body>
+
+<header>📦 Registro de Objetos</header>
+
+<div class="container">
+  <div id="view-form" class="card">
+    <h3 style="margin-top:0">Nuevo Registro</h3>
+    <p class="notice">Esta información queda guardada solo en este dispositivo. Por favor, no uses nombres completos de alumnos ni fotos donde aparezcan personas. Usa iniciales, por ejemplo S.M.</p>
+    <form id="objForm" novalidate>
+      <label for="estado">Estado</label>
+      <select id="estado" required>
+        <option value="Encontrado">🟢 Encontrado</option>
+        <option value="Perdido">🔴 Perdido</option>
+      </select>
+
+      <label for="foto">Foto del objeto (solo el objeto, sin personas)</label>
+      <input type="file" id="foto" accept="image/jpeg,image/png,image/webp" />
+      <img id="preview" class="preview-img" alt="Vista previa" />
+      <div id="fotoError" class="error" role="alert"></div>
+
+      <label for="nombre">Nombre del objeto</label>
+      <input type="text" id="nombre" placeholder="Ej. Termo azul" required maxlength="60" autocomplete="off" />
+
+      <label for="categoria">Categoría</label>
+      <select id="categoria">
+        <option>Útiles escolares</option>
+        <option>Ropa / Accesorios</option>
+        <option>Electrónica</option>
+        <option>Contenedores / Comida</option>
+        <option>Otro</option>
+      </select>
+
+      <label for="descripcion">Descripción física</label>
+      <textarea id="descripcion" rows="2" placeholder="Color, marcas, detalles..." maxlength="200"></textarea>
+
+      <label for="material">Dimensiones o material</label>
+      <input type="text" id="material" placeholder="Ej. Acero inoxidable, 20 cm" maxlength="80" />
+
+      <label for="lugar">Lugar donde se encontró o perdió</label>
+      <input type="text" id="lugar" placeholder="Ej. Cancha de básquetbol" required maxlength="80" autocomplete="off" />
+
+      <label for="fecha">Fecha</label>
+      <input type="date" id="fecha" required />
+
+      <label for="conservacion">Estado de conservación</label>
+      <select id="conservacion">
+        <option>Bueno</option>
+        <option>Regular</option>
+        <option>Dañado</option>
+      </select>
+
+      <label for="alumno">Iniciales o apodo de quien reporta (opcional)</label>
+      <input type="text" id="alumno" placeholder="Ej. S.M. / Equipo 3" maxlength="30" autocomplete="off" />
+
+      <div id="formError" class="error" role="alert"></div>
+      <button type="submit" class="btn">Guardar en la App</button>
+    </form>
+  </div>
+
+  <div id="view-list" class="hidden">
+    <div class="card">
+      <button id="btnBorrarTodo" class="btn btn-danger" type="button">Borrar todos los registros de este dispositivo</button>
+      <p style="font-size:0.82rem;color:#64748b">Esto borra los datos guardados en este celular o computadora. No se puede deshacer.</p>
+    </div>
+    <div id="listaRegistros"></div>
+  </div>
+</div>
+
+<nav class="nav">
+  <button id="tab-form" class="active" type="button">➕ Registrar</button>
+  <button id="tab-list" type="button">📋 Ver Objetos (<span id="count">0</span>)</button>
+</nav>
+
+<script>
+  'use strict';
+  const STORAGE_KEY = 'objetos_edu_v2';
+  const MAX_REGISTROS = 100;
+  const MAX_FOTO_BYTES = 1500000;
+  const TIPOS_PERMITIDOS = ['image/jpeg', 'image/png', 'image/webp'];
+
+  let registros = [];
+  try {
+    registros = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    if (!Array.isArray(registros)) registros = [];
+  } catch (e) { registros = []; }
+
+  let imagenBase64 = '';
+  const $ = (id) => document.getElementById(id);
+
+  const hoy = new Date().toISOString().slice(0, 10);
+  $('fecha').value = hoy;
+  $('fecha').max = hoy;
+
+  function limpiarTexto(valor, max) {
+    return String(valor || '').replace(/\s+/g, ' ').trim().slice(0, max);
+  }
+
+  function procesarImagen(file) {
+    return new Promise((resolve, reject) => {
+      if (!TIPOS_PERMITIDOS.includes(file.type)) return reject(new Error('Solo se permiten fotos JPG, PNG o WebP.'));
+      if (file.size > MAX_FOTO_BYTES * 3) return reject(new Error('La foto es demasiado pesada. Usa una foto de menos de 4.5 MB.'));
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        URL.revokeObjectURL(url);
+        const maxLado = 800;
+        const escala = Math.min(1, maxLado / Math.max(img.width, img.height));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(img.width * escala);
+        canvas.height = Math.round(img.height * escala);
+        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+        const resultado = canvas.toDataURL('image/jpeg', 0.75);
+        if (resultado.length > MAX_FOTO_BYTES * 1.4) return reject(new Error('La foto sigue siendo muy pesada despues de achicarla.'));
+        resolve(resultado);
+      };
+      img.onerror = () => reject(new Error('No se pudo leer esa foto.'));
+      img.src = url;
+    });
+  }
+
+  $('foto').addEventListener('change', async function(e) {
+    const file = e.target.files[0];
+    $('fotoError').textContent = '';
+    if (!file) { imagenBase64 = ''; $('preview').style.display = 'none'; return; }
+    try {
+      imagenBase64 = await procesarImagen(file);
+      const preview = $('preview');
+      preview.src = imagenBase64;
+      preview.style.display = 'block';
+    } catch (err) {
+      imagenBase64 = '';
+      $('preview').style.display = 'none';
+      $('fotoError').textContent = err.message;
+      e.target.value = '';
+    }
+  });
+
+  $('objForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    $('formError').textContent = '';
+    const fechaValor = $('fecha').value;
+    if (!fechaValor || fechaValor > hoy) {
+      $('formError').textContent = 'La fecha no puede ser en el futuro.';
+      return;
+    }
+    const nuevo = {
+      id: Date.now() + '-' + Math.random().toString(36).slice(2, 8),
+      estado: $('estado').value === 'Perdido' ? 'Perdido' : 'Encontrado',
+      foto: imagenBase64,
+      nombre: limpiarTexto($('nombre').value, 60),
+      categoria: limpiarTexto($('categoria').value, 30),
+      descripcion: limpiarTexto($('descripcion').value, 200),
+      material: limpiarTexto($('material').value, 80),
+      lugar: limpiarTexto($('lugar').value, 80),
+      fecha: fechaValor,
+      conservacion: ['Bueno','Regular','Dañado'].includes($('conservacion').value) ? $('conservacion').value : 'Bueno',
+      alumno: limpiarTexto($('alumno').value, 30)
+    };
+    if (!nuevo.nombre || !nuevo.lugar) {
+      $('formError').textContent = 'Faltan el nombre del objeto y el lugar.';
+      return;
+    }
+    if (registros.length >= MAX_REGISTROS) {
+      $('formError').textContent = 'Ya hay 100 registros. Borra algunos antes de agregar otro.';
+      return;
+    }
+    try {
+      registros.unshift(nuevo);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(registros));
+    } catch (err) {
+      registros.shift();
+      $('formError').textContent = 'No hay espacio para guardar. Borra registros viejos e intenta de nuevo.';
+      return;
+    }
+    this.reset();
+    $('fecha').value = hoy;
+    imagenBase64 = '';
+    $('preview').style.display = 'none';
+    renderLista();
+    switchTab('list');
+  });
+
+  function crearTarjeta(r) {
+    const card = document.createElement('div');
+    card.className = 'card';
+    const badge = document.createElement('span');
+    badge.className = 'badge ' + (r.estado === 'Perdido' ? 'perdido' : 'encontrado');
+    badge.textContent = r.estado;
+    const fecha = document.createElement('span');
+    fecha.style.cssText = 'font-size:0.8rem;color:#64748b;float:right';
+    fecha.textContent = r.fecha || '';
+    const titulo = document.createElement('h3');
+    titulo.style.margin = '8px 0 4px';
+    titulo.textContent = r.nombre || '';
+    const meta = document.createElement('div');
+    meta.style.cssText = 'font-size:0.85rem;color:#475569;margin-bottom:8px';
+    meta.textContent = (r.categoria || '') + ' • ' + (r.conservacion || '');
+    card.append(badge, fecha, titulo, meta);
+    if (r.foto && typeof r.foto === 'string' && r.foto.startsWith('data:image/')) {
+      const img = document.createElement('img');
+      img.src = r.foto;
+      img.alt = 'Foto de ' + (r.nombre || 'objeto');
+      img.style.cssText = 'width:100%;max-height:180px;object-fit:cover;border-radius:10px;margin-bottom:8px';
+      card.appendChild(img);
+    }
+    const pLugar = document.createElement('p');
+    pLugar.style.cssText = 'font-size:0.9rem;margin:4px 0';
+    pLugar.textContent = 'Lugar: ' + (r.lugar || '');
+    const pDet = document.createElement('p');
+    pDet.style.cssText = 'font-size:0.9rem;margin:4px 0';
+    pDet.textContent = 'Detalles: ' + (r.descripcion || '') + ' (' + (r.material || '') + ')';
+    card.append(pLugar, pDet);
+    if (r.alumno) {
+      const pAutor = document.createElement('p');
+      pAutor.style.cssText = 'font-size:0.85rem;color:#2563eb;margin-top:8px';
+      pAutor.textContent = 'Reportado por: ' + r.alumno;
+      card.appendChild(pAutor);
+    }
+    const btnBorrar = document.createElement('button');
+    btnBorrar.type = 'button';
+    btnBorrar.className = 'btn btn-danger btn-small';
+    btnBorrar.textContent = 'Eliminar este registro';
+    btnBorrar.addEventListener('click', () => {
+      if (confirm('¿Eliminar este registro?')) {
+        registros = registros.filter(x => x.id !== r.id);
+        guardar();
+        renderLista();
+      }
+    });
+    card.appendChild(btnBorrar);
+    return card;
+  }
+
+  function guardar() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(registros)); }
+    catch (err) { alert('No se pudo guardar. El almacenamiento esta lleno.'); }
+  }
+
+  function renderLista() {
+    $('count').textContent = registros.length;
+    const cont = $('listaRegistros');
+    cont.replaceChildren();
+    if (registros.length === 0) {
+      const vacio = document.createElement('div');
+      vacio.className = 'card';
+      vacio.style.textAlign = 'center';
+      vacio.style.color = '#64748b';
+      vacio.textContent = 'Aun no hay objetos registrados.';
+      cont.appendChild(vacio);
+      return;
+    }
+    registros.forEach(r => cont.appendChild(crearTarjeta(r)));
+  }
+
+  function switchTab(tab) {
+    $('view-form').classList.toggle('hidden', tab !== 'form');
+    $('view-list').classList.toggle('hidden', tab !== 'list');
+    $('tab-form').classList.toggle('active', tab === 'form');
+    $('tab-list').classList.toggle('active', tab === 'list');
+  }
+
+  $('tab-form').addEventListener('click', () => switchTab('form'));
+  $('tab-list').addEventListener('click', () => switchTab('list'));
+  $('btnBorrarTodo').addEventListener('click', () => {
+    if (confirm('¿Borrar TODOS los registros de este dispositivo? No se puede deshacer.')) {
+      registros = [];
+      localStorage.removeItem(STORAGE_KEY);
+      renderLista();
+    }
+  });
+
+  renderLista();
+</script>
+</body>
+</html>
