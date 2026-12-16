@@ -112,61 +112,87 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue-500);background:
 .lock-box{background:#fff7ed;border:2px solid #fed7aa;border-radius:16px;padding:14px;text-align:center}
 .demo-box{background:#f1f5f9;border-radius:12px;padding:11px;font-size:.8rem;color:#475569;line-height:1.5}
 .hint{font-size:.78rem;color:#64748b;margin-top:4px}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}
+.auth-tabs button{border:2px solid #bfdbfe;background:#eff6ff;color:var(--blue-700);padding:11px;border-radius:12px;font-weight:900;cursor:pointer}
+.auth-tabs button.active{background:var(--blue-700);color:white;border-color:var(--blue-700)}
 </style>
 </head>
 <body>
 
-<!-- INICIO DE SESION -->
 <div id="view-login" class="login-wrap">
   <div class="login-hero">
     <div style="display:inline-block;background:#facc15;color:#1e3a8a;padding:6px 12px;border-radius:999px;font-weight:900;font-size:.74rem">UTECI BACHILLERATO</div>
     <h1>📦 Objetos Perdidos<br>UTECI</h1>
-    <p>Bienvenido a UTECI Bachillerato. Inicia sesión con tu credencial para entrar. Solo comunidad UTECI.</p>
+    <p>Bienvenido a UTECI Bachillerato. Crea tu cuenta con tu Gmail y entra a la vitrina de objetos perdidos. Solo comunidad UTECI.</p>
   </div>
   <div class="card card-yellow" style="margin-top:14px">
-    <h3 style="text-align:center">👤 Iniciar Sesión</h3>
-    <p style="text-align:center;color:#64748b;font-size:.86rem;margin-top:-6px">Elige tu tipo de cuenta para entrar</p>
-    <div class="role-grid">
-      <button type="button" id="role-estudiante" class="role-btn active"><span>🎓</span><b>Soy Estudiante</b><small>Ver y reportar objetos</small></button>
-      <button type="button" id="role-maestro" class="role-btn"><span>👩‍🏫</span><b>Soy Maestro / Directivo</b><small>Monitorear y controlar</small></button>
+    <div class="auth-tabs">
+      <button type="button" id="tab-crear" class="active">✨ Crear cuenta</button>
+      <button type="button" id="tab-entrar">🔑 Ya tengo cuenta</button>
     </div>
-    <form id="loginForm" novalidate>
-      <label for="login-nombre">Nombre</label>
-      <input type="text" id="login-nombre" placeholder="Ej. Ana García" maxlength="60" autocomplete="off" required />
-      <div class="hint">Cada estudiante tiene nombre distinto. Se muestra solo en tu sesión.</div>
-      <label for="login-rfc">RFC - 10 dígitos</label>
-      <input type="text" id="login-rfc" placeholder="Ej. 1234567890" maxlength="10" inputmode="numeric" autocomplete="off" required />
-      <div class="hint" id="hint-rfc">Tu RFC de 10 dígitos, solo números. Cada RFC es distinto, no se puede repetir con otro nombre.</div>
-      <div id="bloque-estudiante">
-        <label for="login-clave">Clave (la EMS que viene en la credencial)</label>
-        <input type="text" id="login-clave" placeholder="Ej: EMS 2/150" maxlength="20" autocomplete="off" />
-        <div class="hint">Escribe la clave tal como viene en tu credencial de UTECI.</div>
+    <div id="panel-crear">
+      <h3 style="text-align:center;margin-bottom:0">👤 Crear mi cuenta UTECI</h3>
+      <p style="text-align:center;color:#64748b;font-size:.86rem;margin-top:6px">Llena tus datos, al terminar entras directo con tu perfil creado.</p>
+      <div class="role-grid">
+        <button type="button" id="role-estudiante" class="role-btn active"><span>🎓</span><b>Soy Estudiante</b><small>Ver y reportar objetos</small></button>
+        <button type="button" id="role-maestro" class="role-btn"><span>👩‍🏫</span><b>Soy Maestro / Directivo</b><small>Monitorear y controlar</small></button>
       </div>
-      <div id="bloque-maestro" class="hidden">
-        <label for="login-cargo">Tu cargo en UTECI</label>
-        <select id="login-cargo">
-          <option>Maestro / Maestra</option>
-          <option>Orientador / Orientadora</option>
-          <option>Directora / Director</option>
-          <option>Control Escolar</option>
-        </select>
-      </div>
-      <label for="login-pin">PIN</label>
-      <input type="password" id="login-pin" inputmode="numeric" placeholder="••••" maxlength="4" autocomplete="off" required />
-      <div class="hint" id="hint-pin">Estudiantes: PIN 6767. Maestros: PIN 7667. Tiene que ser correcto para entrar.</div>
-      <div id="loginError" class="error" role="alert"></div>
-      <button type="submit" class="btn" id="btnLogin">Entrar a UTECI →</button>
-    </form>
+      <form id="signupForm" novalidate>
+        <label for="su-nombre">Nombre</label>
+        <input type="text" id="su-nombre" placeholder="Ej. Ana García" maxlength="60" autocomplete="off" required />
+        <div class="hint">Cada estudiante tiene nombre distinto.</div>
+        <label for="su-gmail">Gmail</label>
+        <input type="email" id="su-gmail" placeholder="Ej. ana@gmail.com" maxlength="80" autocomplete="off" required />
+        <div class="hint">Con este Gmail vas a entrar después. Tiene que terminar en @gmail.com</div>
+        <label for="su-pass">Contraseña que quieras</label>
+        <input type="password" id="su-pass" placeholder="Crea una contraseña de mínimo 6 caracteres" maxlength="40" autocomplete="new-password" required />
+        <div class="hint">Tú la eliges, no la compartas con nadie.</div>
+        <label for="su-rfc">RFC - 10 dígitos</label>
+        <input type="text" id="su-rfc" placeholder="Ej. 1234567890" maxlength="10" inputmode="numeric" autocomplete="off" required />
+        <div class="hint" id="hint-rfc">Tu RFC de 10 dígitos, solo números. Cada RFC es distinto.</div>
+        <div id="bloque-estudiante">
+          <label for="su-clave">Clave (la EMS que viene en la credencial)</label>
+          <input type="text" id="su-clave" placeholder="Ej: EMS 2/150" maxlength="20" autocomplete="off" />
+          <div class="hint">Escribe la clave tal como viene en tu credencial de UTECI.</div>
+        </div>
+        <div id="bloque-maestro" class="hidden">
+          <label for="su-cargo">Tu cargo en UTECI</label>
+          <select id="su-cargo">
+            <option>Maestro / Maestra</option>
+            <option>Orientador / Orientadora</option>
+            <option>Directora / Director</option>
+            <option>Control Escolar</option>
+          </select>
+        </div>
+        <label for="su-pin">PIN</label>
+        <input type="password" id="su-pin" inputmode="numeric" placeholder="••••" maxlength="4" autocomplete="off" required />
+        <div class="hint" id="hint-pin">Estudiantes: PIN 6767. Maestros: PIN 7667. Tiene que ser correcto para crear tu cuenta.</div>
+        <div id="signupError" class="error" role="alert"></div>
+        <button type="submit" class="btn">Crear mi cuenta y entrar →</button>
+      </form>
+    </div>
+    <div id="panel-entrar" class="hidden">
+      <h3 style="text-align:center;margin-bottom:0">🔑 Entrar a mi cuenta</h3>
+      <p style="text-align:center;color:#64748b;font-size:.86rem;margin-top:6px">Entra con el Gmail y la contraseña que creaste.</p>
+      <form id="loginForm" novalidate>
+        <label for="li-gmail">Gmail</label>
+        <input type="email" id="li-gmail" placeholder="Ej. ana@gmail.com" maxlength="80" autocomplete="off" required />
+        <label for="li-pass">Contraseña</label>
+        <input type="password" id="li-pass" placeholder="Tu contraseña" maxlength="40" autocomplete="current-password" required />
+        <div id="loginError" class="error" role="alert"></div>
+        <button type="submit" class="btn">Entrar a UTECI →</button>
+      </form>
+      <p class="hint" style="text-align:center;margin-top:12px">¿No tienes cuenta? Toca arriba en <b>Crear cuenta</b>.</p>
+    </div>
     <div class="demo-box" style="margin-top:14px">
-      <b>Cómo entrar:</b><br>
-      - <b>Estudiante:</b> Nombre distinto + RFC 10 dígitos distinto + Clave EMS de tu credencial + PIN 6767<br>
-      - <b>Maestro:</b> Nombre + RFC 10 dígitos + Cargo + PIN 7667
+      <b>Cómo funciona:</b><br>
+      - <b>Crear:</b> Nombre distinto + Gmail + Contraseña que quieras + RFC 10 dígitos distinto + Clave EMS + PIN 6767 estudiante / 7667 maestro<br>
+      - <b>Entrar después:</b> Solo Gmail + Contraseña
     </div>
-    <p class="notice" style="margin-top:12px">🔒 Seguridad: El PIN no se guarda. Solo se verifica al entrar y se borra al cerrar sesión. El RFC se muestra enmascarado. No compartas tu credencial.</p>
+    <p class="notice" style="margin-top:12px">🔒 Seguridad: Tu contraseña se guarda solo como código en este dispositivo, nunca en texto claro. El PIN no se guarda. El RFC se muestra enmascarado. No compartas tu cuenta.</p>
   </div>
 </div>
 
-<!-- APP - SOLO SE VE DESPUES DE INICIAR SESION -->
 <div id="view-app" class="hidden">
 <div class="topbar">
   <div class="topbar-left">
@@ -175,7 +201,6 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue-500);background:
   </div>
   <div class="topbar-right">📦 UTECI</div>
 </div>
-
 <div class="container">
   <div class="user-bar">
     <div>
@@ -188,7 +213,6 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue-500);background:
     </div>
   </div>
 </div>
-
 <nav class="menu-top">
   <button id="m-home" class="active" type="button">🏠 Inicio</button>
   <button id="m-form" type="button">➕ Registrar</button>
@@ -197,9 +221,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue-500);background:
   <button id="m-help" type="button">❓ Ayuda</button>
   <button id="m-panel" type="button" class="hidden" style="background:#fef9c3;border-color:#facc15;color:#854d0e">🛡️ Panel Maestro</button>
 </nav>
-
 <div class="container">
-
 <div id="view-home">
   <div class="hero">
     <span class="hero-badge">✦ UTECI BACHILLERATO • COMUNIDAD</span>
@@ -216,19 +238,16 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue-500);background:
       <span>📸 Solo foto del objeto</span>
     </div>
   </div>
-
   <div class="announce">
     <span style="font-size:1.4rem">📣</span>
     <div>¿Encontraste algo en UTECI?<small>Regístralo aquí para que su dueño lo encuentre más rápido.</small></div>
   </div>
-
   <div class="stats" style="margin-top:16px">
     <div class="stat blue"><b id="stat-total-home">0</b><span>TOTAL</span></div>
     <div class="stat green"><b id="stat-encontrados-home">0</b><span>ENCONTRADOS</span></div>
     <div class="stat red"><b id="stat-perdidos-home">0</b><span>PERDIDOS</span></div>
     <div class="stat purple"><b id="stat-entregados-home">0</b><span>ENTREGADOS</span></div>
   </div>
-
   <div class="card card-yellow">
     <h3>🧭 ¿Qué quieres hacer hoy?</h3>
     <div class="cat-grid">
@@ -238,14 +257,12 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue-500);background:
       <button class="cat-card" type="button" data-go="search"><span style="font-size:1.4rem">🔍</span><b>Buscar</b><small>Por nombre o lugar</small></button>
     </div>
   </div>
-
   <div class="card card-blue">
     <h3>⭐ Últimos objetos publicados</h3>
     <p style="font-size:.86rem;color:#64748b;margin-top:-6px">Estos son los más recientes en UTECI. Toca Ver todo para explorarlos todos.</p>
     <div id="ultimosHome"></div>
     <button class="btn btn-yellow" type="button" data-go="list">Ver todos los objetos →</button>
   </div>
-
   <div class="card">
     <h3>📚 Reglas de UTECI para usar esta app</h3>
     <ol class="steps">
@@ -256,7 +273,6 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue-500);background:
     </ol>
   </div>
 </div>
-
 <div id="view-form" class="hidden">
   <div class="card card-yellow">
     <h3>✨ Nuevo Registro - UTECI</h3>
@@ -303,7 +319,6 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue-500);background:
     </form>
   </div>
 </div>
-
 <div id="view-list" class="hidden">
   <div class="card card-blue">
     <h3>👀 Todos pueden ver los objetos de UTECI</h3>
@@ -346,7 +361,6 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue-500);background:
     <p style="font-size:.82rem;color:#64748b">Solo maestros / directivos pueden hacer esto. No se puede deshacer.</p>
   </div>
 </div>
-
 <div id="view-panel" class="hidden">
   <div class="card card-yellow">
     <h3>🛡️ Panel de Control - Solo Maestros / Directivos</h3>
@@ -373,7 +387,6 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue-500);background:
     <div id="panel-lista"></div>
   </div>
 </div>
-
 <div id="view-help" class="hidden">
   <div class="card card-yellow">
     <h3>❓ Ayuda - UTECI Bachillerato</h3>
@@ -393,17 +406,15 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue-500);background:
   <div class="card">
     <h3>🔐 Normas de seguridad UTECI</h3>
     <ol class="steps">
-      <li>Solo entra con tu credencial de UTECI, no compartas tu PIN ni tu RFC.</li>
+      <li>Solo entra con tu credencial de UTECI, no compartas tu PIN, tu Gmail ni tu contraseña.</li>
       <li>Nunca publiques fotos de personas, credenciales o datos personales.</li>
-      <li>El PIN nunca se guarda, solo se verifica al entrar y se borra al salir.</li>
+      <li>El PIN nunca se guarda, solo se verifica al crear la cuenta y se borra al salir.</li>
       <li>Solo maestros, orientadores y directora pueden borrar o marcar como Entregado.</li>
       <li>Si ves algo sospechoso, avísale a tu maestro o a control escolar.</li>
     </ol>
   </div>
 </div>
-
 </div>
-
 <nav class="nav">
   <button id="tab-home" class="active" type="button">🏠<br>Inicio<span></span></button>
   <button id="tab-form" type="button">➕<br>Registrar<span></span></button>
@@ -413,7 +424,6 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue-500);background:
   <button id="tab-panel" type="button" class="hidden">🛡️<br>Panel<span></span></button>
 </nav>
 </div>
-
 <script>
 'use strict';
 const PIN_ESTUDIANTE = '6767';
@@ -421,44 +431,32 @@ const PIN_MAESTRO = '7667';
 const CLAVE_EMS_REAL = 'EMS 3/360';
 const STORAGE_KEY = 'objetos_edu_v2';
 const SESSION_KEY = 'uteci_sesion';
-const USUARIOS_KEY = 'uteci_usuarios';
+const USUARIOS_KEY = 'uteci_usuarios_v3';
 const MAX_REGISTROS = 100;
 const MAX_FOTO_BYTES = 1500000;
 const TIPOS_PERMITIDOS = ['image/jpeg', 'image/png', 'image/webp'];
 let registros = [];
-try {
-  registros = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-  if (!Array.isArray(registros)) registros = [];
-} catch (e) { registros = []; }
+try { registros = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); if (!Array.isArray(registros)) registros = []; } catch (e) { registros = []; }
 let sesion = null;
 try { sesion = JSON.parse(sessionStorage.getItem(SESSION_KEY) || 'null'); } catch (e) { sesion = null; }
 let usuarios = [];
-try {
-  usuarios = JSON.parse(localStorage.getItem(USUARIOS_KEY) || '[]');
-  if (!Array.isArray(usuarios)) usuarios = [];
-} catch (e) { usuarios = []; }
+try { usuarios = JSON.parse(localStorage.getItem(USUARIOS_KEY) || '[]'); if (!Array.isArray(usuarios)) usuarios = []; } catch (e) { usuarios = []; }
 let rolSeleccionado = 'estudiante';
 let imagenBase64 = '';
 const $ = (id) => document.getElementById(id);
 const hoy = new Date().toISOString().slice(0, 10);
 $('fecha').value = hoy;
 $('fecha').max = hoy;
-function limpiarTexto(valor, max) {
-  return String(valor || '').replace(/\s+/g, ' ').trim().slice(0, max);
-}
+function limpiarTexto(valor, max) { return String(valor || '').replace(/\s+/g, ' ').trim().slice(0, max); }
 function esMaestro() { return sesion && sesion.rol === 'maestro'; }
-function enmascararRFC(rfc) {
-  const t = String(rfc || '');
-  if (t.length < 4) return '****';
-  return t.slice(0, 2) + '******' + t.slice(-2);
-}
-function normalizarClaveEMS(valor) {
-  return String(valor || '').toUpperCase().replace(/\s+/g, ' ').trim().replace(/EMS\s*3\s*\/\s*360/, 'EMS 3/360');
-}
+function enmascararRFC(rfc) { const t = String(rfc || ''); if (t.length < 4) return '****'; return t.slice(0, 2) + '******' + t.slice(-2); }
+function normalizarClaveEMS(valor) { return String(valor || '').toUpperCase().replace(/\s+/g, ' ').trim().replace(/EMS\s*3\s*\/\s*360/, 'EMS 3/360'); }
+function hashSimple(texto) { let h = 5381; for (let i = 0; i < texto.length; i++) { h = ((h << 5) + h + texto.charCodeAt(i)) >>> 0; } return 'h' + h.toString(36) + '_' + texto.length; }
+function validarGmail(gmail) { return /^[a-zA-Z0-9._%+-]+@gmail\.com$/.test(String(gmail || '').trim().toLowerCase()); }
 function pintarSesion() {
   if (!sesion) return;
   $('user-nombre').textContent = sesion.nombre || 'Usuario UTECI';
-  $('user-detalle').textContent = esMaestro() ? (sesion.cargo + ' • RFC ' + enmascararRFC(sesion.rfc)) : ('Estudiante • RFC ' + enmascararRFC(sesion.rfc) + ' • Clave verificada');
+  $('user-detalle').textContent = esMaestro() ? (sesion.cargo + ' • ' + sesion.gmail + ' • RFC ' + enmascararRFC(sesion.rfc)) : ('Estudiante • ' + sesion.gmail + ' • RFC ' + enmascararRFC(sesion.rfc) + ' • Clave verificada');
   $('user-pill').textContent = esMaestro() ? 'MAESTRO / DIRECTIVO' : 'ESTUDIANTE';
   $('user-pill').className = esMaestro() ? 'pill-maestro' : 'pill-alumno';
   $('hero-bienvenida').textContent = 'Hola ' + (sesion.nombre || '') + ', esta es la vitrina oficial de UTECI. ' + (esMaestro() ? 'Como maestro / directivo puedes monitorear y gestionar todos los objetos.' : 'Como estudiante puedes ver y reportar objetos de toda la prepa.');
@@ -466,19 +464,8 @@ function pintarSesion() {
   $('tab-panel').classList.toggle('hidden', !esMaestro());
   $('zona-borrar-todo').classList.toggle('hidden', !esMaestro());
 }
-function mostrarApp() {
-  $('view-login').classList.add('hidden');
-  $('view-app').classList.remove('hidden');
-  document.body.style.paddingBottom = '92px';
-  pintarSesion();
-  renderLista();
-  switchTab('home');
-}
-function mostrarLogin() {
-  $('view-login').classList.remove('hidden');
-  $('view-app').classList.add('hidden');
-  document.body.style.paddingBottom = '20px';
-}
+function mostrarApp() { $('view-login').classList.add('hidden'); $('view-app').classList.remove('hidden'); document.body.style.paddingBottom = '92px'; pintarSesion(); renderLista(); switchTab('home'); }
+function mostrarLogin() { $('view-login').classList.remove('hidden'); $('view-app').classList.add('hidden'); document.body.style.paddingBottom = '20px'; }
 function seleccionarRol(rol) {
   rolSeleccionado = rol;
   $('role-estudiante').classList.toggle('active', rol === 'estudiante');
@@ -486,61 +473,75 @@ function seleccionarRol(rol) {
   const esM = rol === 'maestro';
   $('bloque-estudiante').classList.toggle('hidden', esM);
   $('bloque-maestro').classList.toggle('hidden', !esM);
-  $('loginError').textContent = '';
-  $('hint-rfc').textContent = esM ? 'Maestro: tu RFC de 10 dígitos, solo números.' : 'Tu RFC de 10 dígitos, solo números. Cada RFC es distinto, no se puede repetir con otro nombre.';
-  $('hint-pin').textContent = esM ? 'Maestros: PIN 7667. Tiene que ser correcto para entrar.' : 'Estudiantes: PIN 6767. Tiene que ser correcto para entrar.';
+  $('signupError').textContent = '';
+  $('hint-rfc').textContent = esM ? 'Maestro: tu RFC de 10 dígitos, solo números.' : 'Tu RFC de 10 dígitos, solo números. Cada RFC es distinto.';
+  $('hint-pin').textContent = esM ? 'Maestros: PIN 7667. Tiene que ser correcto para crear tu cuenta.' : 'Estudiantes: PIN 6767. Tiene que ser correcto para crear tu cuenta.';
 }
+function cambiarAuth(modo) {
+  $('tab-crear').classList.toggle('active', modo === 'crear');
+  $('tab-entrar').classList.toggle('active', modo === 'entrar');
+  $('panel-crear').classList.toggle('hidden', modo !== 'crear');
+  $('panel-entrar').classList.toggle('hidden', modo !== 'entrar');
+}
+$('tab-crear').addEventListener('click', () => cambiarAuth('crear'));
+$('tab-entrar').addEventListener('click', () => cambiarAuth('entrar'));
 $('role-estudiante').addEventListener('click', () => seleccionarRol('estudiante'));
 $('role-maestro').addEventListener('click', () => seleccionarRol('maestro'));
-$('login-rfc').addEventListener('input', function() { this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10); });
+$('su-rfc').addEventListener('input', function() { this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10); });
+function entrarConPerfil(perfil) {
+  sesion = { nombre: perfil.nombre, gmail: perfil.gmail, rfc: perfil.rfc, cargo: perfil.cargo, rol: perfil.rol, inicio: Date.now() };
+  try { sessionStorage.setItem(SESSION_KEY, JSON.stringify(sesion)); } catch (err) {}
+  mostrarApp();
+}
+$('signupForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  $('signupError').textContent = '';
+  const nombre = limpiarTexto($('su-nombre').value, 60);
+  const gmail = limpiarTexto($('su-gmail').value, 80).toLowerCase();
+  const pass = $('su-pass').value;
+  const rfc = limpiarTexto($('su-rfc').value, 10);
+  const claveRaw = limpiarTexto($('su-clave').value, 20);
+  const clave = normalizarClaveEMS(claveRaw);
+  const pin = $('su-pin').value.trim();
+  const cargo = $('su-cargo').value;
+  if (!nombre || nombre.length < 2) { $('signupError').textContent = 'Escribe tu nombre para continuar.'; return; }
+  if (!validarGmail(gmail)) { $('signupError').textContent = 'Tu Gmail no es válido. Tiene que terminar en @gmail.com, ejemplo ana@gmail.com'; return; }
+  if (!pass || pass.length < 6) { $('signupError').textContent = 'Tu contraseña debe tener mínimo 6 caracteres.'; return; }
+  if (!/^[0-9]{10}$/.test(rfc)) { $('signupError').textContent = 'Tu RFC debe tener exactamente 10 dígitos, solo números.'; return; }
+  if (!/^[0-9]{4}$/.test(pin)) { $('signupError').textContent = 'El PIN debe ser de 4 dígitos.'; return; }
+  if (usuarios.find(u => u.gmail === gmail)) { $('signupError').textContent = 'Ese Gmail ya tiene una cuenta. Toca arriba en Ya tengo cuenta para entrar.'; return; }
+  if (usuarios.find(u => u.rfc === rfc)) { $('signupError').textContent = 'Ese RFC ya está registrado con otra cuenta. Revisa tu RFC.'; return; }
+  if (usuarios.find(u => u.nombre.toLowerCase() === nombre.toLowerCase())) { $('signupError').textContent = 'Ese nombre ya está registrado con otra cuenta. Revisa tu nombre.'; return; }
+  if (rolSeleccionado === 'maestro') {
+    if (pin !== PIN_MAESTRO) { $('signupError').textContent = 'PIN incorrecto para maestros. Verifica el PIN de maestros.'; return; }
+  } else {
+    if (!claveRaw) { $('signupError').textContent = 'Debes llenar la Clave EMS que viene en tu credencial.'; return; }
+    if (clave !== CLAVE_EMS_REAL) { $('signupError').textContent = 'La Clave EMS no es correcta. Revisa tu credencial de UTECI.'; return; }
+    if (pin !== PIN_ESTUDIANTE) { $('signupError').textContent = 'PIN incorrecto para estudiantes. El PIN correcto es 6767.'; return; }
+  }
+  const perfil = { nombre: nombre, gmail: gmail, passHash: hashSimple(gmail + ':' + pass), rfc: rfc, cargo: rolSeleccionado === 'maestro' ? cargo : 'Estudiante', rol: rolSeleccionado, creado: Date.now() };
+  usuarios.push(perfil);
+  try { localStorage.setItem(USUARIOS_KEY, JSON.stringify(usuarios)); } catch (err) {}
+  $('su-pass').value = ''; $('su-pin').value = ''; $('su-clave').value = '';
+  entrarConPerfil(perfil);
+});
 $('loginForm').addEventListener('submit', function(e) {
   e.preventDefault();
   $('loginError').textContent = '';
-  const nombre = limpiarTexto($('login-nombre').value, 60);
-  const rfc = limpiarTexto($('login-rfc').value, 10);
-  const claveRaw = limpiarTexto($('login-clave').value, 20);
-  const clave = normalizarClaveEMS(claveRaw);
-  const pin = $('login-pin').value.trim();
-  const cargo = $('login-cargo').value;
-  if (!nombre || nombre.length < 2) { $('loginError').textContent = 'Escribe tu nombre para continuar.'; return; }
-  if (!/^[0-9]{10}$/.test(rfc)) { $('loginError').textContent = 'Tu RFC debe tener exactamente 10 dígitos, solo números.'; return; }
-  if (!/^[0-9]{4}$/.test(pin)) { $('loginError').textContent = 'El PIN debe ser de 4 dígitos.'; return; }
-  const existentePorRFC = usuarios.find(u => u.rfc === rfc);
-  if (existentePorRFC && existentePorRFC.nombre.toLowerCase() !== nombre.toLowerCase()) {
-    $('loginError').textContent = 'Ese RFC ya está registrado con otro nombre. Revisa tu RFC.';
-    return;
-  }
-  const existentePorNombre = usuarios.find(u => u.nombre.toLowerCase() === nombre.toLowerCase() && u.rfc !== rfc);
-  if (existentePorNombre) {
-    $('loginError').textContent = 'Ese nombre ya está registrado con otro RFC. Revisa tus datos.';
-    return;
-  }
-  if (rolSeleccionado === 'maestro') {
-    if (pin !== PIN_MAESTRO) { $('loginError').textContent = 'PIN incorrecto para maestros. Verifica el PIN de maestros.'; return; }
-    sesion = { nombre: nombre, rfc: rfc, cargo: cargo, rol: 'maestro', claveEMS: '', inicio: Date.now() };
-  } else {
-    if (!claveRaw) { $('loginError').textContent = 'Debes llenar la Clave EMS que viene en tu credencial.'; return; }
-    if (clave !== CLAVE_EMS_REAL) { $('loginError').textContent = 'La Clave EMS no es correcta. Revisa tu credencial de UTECI.'; return; }
-    if (pin !== PIN_ESTUDIANTE) { $('loginError').textContent = 'PIN incorrecto para estudiantes. El PIN correcto es 6767.'; return; }
-    sesion = { nombre: nombre, rfc: rfc, cargo: 'Estudiante', rol: 'estudiante', claveEMS: 'Verificada', inicio: Date.now() };
-  }
-  if (!existentePorRFC) {
-    usuarios.push({ nombre: nombre, rfc: rfc, rol: rolSeleccionado });
-    try { localStorage.setItem(USUARIOS_KEY, JSON.stringify(usuarios)); } catch (err) {}
-  }
-  $('login-pin').value = '';
-  $('login-clave').value = '';
-  try { sessionStorage.setItem(SESSION_KEY, JSON.stringify(sesion)); } catch (err) {}
-  mostrarApp();
+  const gmail = limpiarTexto($('li-gmail').value, 80).toLowerCase();
+  const pass = $('li-pass').value;
+  if (!validarGmail(gmail)) { $('loginError').textContent = 'Tu Gmail no es válido. Tiene que terminar en @gmail.com'; return; }
+  if (!pass) { $('loginError').textContent = 'Escribe tu contraseña.'; return; }
+  const perfil = usuarios.find(u => u.gmail === gmail);
+  if (!perfil) { $('loginError').textContent = 'No hay cuenta con ese Gmail. Crea tu cuenta primero.'; return; }
+  if (perfil.passHash !== hashSimple(gmail + ':' + pass)) { $('loginError').textContent = 'Contraseña incorrecta. Revisa tu contraseña.'; return; }
+  $('li-pass').value = '';
+  entrarConPerfil(perfil);
 });
 $('btnLogout').addEventListener('click', () => {
   if (confirm('¿Quieres cerrar sesión en UTECI?')) {
-    sesion = null;
-    sessionStorage.removeItem(SESSION_KEY);
-    $('loginForm').reset();
-    seleccionarRol('estudiante');
-    mostrarLogin();
-    window.scrollTo({ top: 0 });
+    sesion = null; sessionStorage.removeItem(SESSION_KEY);
+    $('signupForm').reset(); $('loginForm').reset(); seleccionarRol('estudiante'); cambiarAuth('crear'); mostrarLogin(); window.scrollTo({ top: 0 });
   }
 });
 function procesarImagen(file) {
@@ -569,17 +570,8 @@ $('foto').addEventListener('change', async function(e) {
   const file = e.target.files[0];
   $('fotoError').textContent = '';
   if (!file) { imagenBase64 = ''; $('preview').style.display = 'none'; return; }
-  try {
-    imagenBase64 = await procesarImagen(file);
-    const preview = $('preview');
-    preview.src = imagenBase64;
-    preview.style.display = 'block';
-  } catch (err) {
-    imagenBase64 = '';
-    $('preview').style.display = 'none';
-    $('fotoError').textContent = err.message;
-    e.target.value = '';
-  }
+  try { imagenBase64 = await procesarImagen(file); const preview = $('preview'); preview.src = imagenBase64; preview.style.display = 'block'; }
+  catch (err) { imagenBase64 = ''; $('preview').style.display = 'none'; $('fotoError').textContent = err.message; e.target.value = ''; }
 });
 $('objForm').addEventListener('submit', function(e) {
   e.preventDefault();
@@ -587,234 +579,97 @@ $('objForm').addEventListener('submit', function(e) {
   $('formError').textContent = '';
   const fechaValor = $('fecha').value;
   if (!fechaValor || fechaValor > hoy) { $('formError').textContent = 'La fecha no puede ser en el futuro.'; return; }
-  const nuevo = {
-    id: Date.now() + '-' + Math.random().toString(36).slice(2, 8),
-    estado: $('estado').value === 'Perdido' ? 'Perdido' : 'Encontrado',
-    foto: imagenBase64,
-    nombre: limpiarTexto($('nombre').value, 60),
-    categoria: limpiarTexto($('categoria').value, 30),
-    descripcion: limpiarTexto($('descripcion').value, 200),
-    material: limpiarTexto($('material').value, 80),
-    lugar: limpiarTexto($('lugar').value, 80),
-    fecha: fechaValor,
-    conservacion: ['Bueno','Regular','Dañado'].includes($('conservacion').value) ? $('conservacion').value : 'Bueno',
-    alumno: limpiarTexto($('alumno').value, 30),
-    reportadoPorRol: sesion.rol,
-    reportadoPor: limpiarTexto(sesion.nombre, 40)
-  };
+  const nuevo = { id: Date.now() + '-' + Math.random().toString(36).slice(2, 8), estado: $('estado').value === 'Perdido' ? 'Perdido' : 'Encontrado', foto: imagenBase64, nombre: limpiarTexto($('nombre').value, 60), categoria: limpiarTexto($('categoria').value, 30), descripcion: limpiarTexto($('descripcion').value, 200), material: limpiarTexto($('material').value, 80), lugar: limpiarTexto($('lugar').value, 80), fecha: fechaValor, conservacion: ['Bueno','Regular','Dañado'].includes($('conservacion').value) ? $('conservacion').value : 'Bueno', alumno: limpiarTexto($('alumno').value, 30), reportadoPorRol: sesion.rol, reportadoPor: limpiarTexto(sesion.nombre, 40) };
   if (!nuevo.nombre || !nuevo.lugar) { $('formError').textContent = 'Faltan el nombre del objeto y el lugar.'; return; }
   if (registros.length >= MAX_REGISTROS) { $('formError').textContent = 'Ya hay 100 registros. Pide a un maestro que borre algunos.'; return; }
-  try {
-    registros.unshift(nuevo);
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(registros));
-  } catch (err) {
-    registros.shift();
-    $('formError').textContent = 'No hay espacio para guardar. Borra registros viejos e intenta de nuevo.';
-    return;
-  }
-  this.reset();
-  $('fecha').value = hoy;
-  imagenBase64 = '';
-  $('preview').style.display = 'none';
-  renderLista();
-  switchTab('list');
+  try { registros.unshift(nuevo); localStorage.setItem(STORAGE_KEY, JSON.stringify(registros)); }
+  catch (err) { registros.shift(); $('formError').textContent = 'No hay espacio para guardar. Borra registros viejos e intenta de nuevo.'; return; }
+  this.reset(); $('fecha').value = hoy; imagenBase64 = ''; $('preview').style.display = 'none'; renderLista(); switchTab('list');
 });
 function crearTarjeta(r, compacto) {
-  const card = document.createElement('div');
-  card.className = 'card card-blue';
-  const top = document.createElement('div');
-  top.className = 'row';
+  const card = document.createElement('div'); card.className = 'card card-blue';
+  const top = document.createElement('div'); top.className = 'row';
   const badge = document.createElement('span');
   let etiqueta = r.estado === 'Perdido' ? '🔴 Perdido' : r.estado === 'Entregado' ? '✅ Entregado' : '🟢 Encontrado';
   badge.className = 'badge ' + (r.estado === 'Perdido' ? 'perdido' : r.estado === 'Entregado' ? 'entregado' : 'encontrado');
   badge.textContent = etiqueta;
-  const fecha = document.createElement('span');
-  fecha.className = 'chip';
-  fecha.textContent = '📅 ' + (r.fecha || '');
-  top.append(badge, fecha);
-  card.appendChild(top);
-  const titulo = document.createElement('h3');
-  titulo.style.margin = '12px 0 6px';
-  titulo.textContent = r.nombre || '';
-  card.appendChild(titulo);
-  const meta = document.createElement('div');
-  meta.style.cssText = 'display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px';
-  const c1 = document.createElement('span');
-  c1.className = 'badge badge-cat';
-  c1.textContent = r.categoria || '';
-  const c2 = document.createElement('span');
-  c2.className = 'badge';
-  c2.style.background = '#dbeafe';
-  c2.style.color = '#1e3a8a';
-  c2.textContent = r.conservacion || '';
-  meta.append(c1, c2);
-  card.appendChild(meta);
-  if (r.foto && typeof r.foto === 'string' && r.foto.indexOf('data:[STRIPPED] === 0) {
-    const img = document.createElement('img');
-    img.src = r.foto;
-    img.alt = 'Foto de ' + (r.nombre || 'objeto');
-    img.className = 'obj-img';
-    card.appendChild(img);
-  }
-  const pLugar = document.createElement('p');
-  pLugar.style.cssText = 'font-size:.92rem;margin:4px 0';
-  pLugar.textContent = '📍 Lugar en UTECI: ' + (r.lugar || '');
-  const pDet = document.createElement('p');
-  pDet.style.cssText = 'font-size:.9rem;margin:4px 0;color:#475569';
-  pDet.textContent = 'Detalles: ' + (r.descripcion || '') + ' (' + (r.material || '') + ')';
+  const fecha = document.createElement('span'); fecha.className = 'chip'; fecha.textContent = '📅 ' + (r.fecha || '');
+  top.append(badge, fecha); card.appendChild(top);
+  const titulo = document.createElement('h3'); titulo.style.margin = '12px 0 6px'; titulo.textContent = r.nombre || ''; card.appendChild(titulo);
+  const meta = document.createElement('div'); meta.style.cssText = 'display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px';
+  const c1 = document.createElement('span'); c1.className = 'badge badge-cat'; c1.textContent = r.categoria || '';
+  const c2 = document.createElement('span'); c2.className = 'badge'; c2.style.background = '#dbeafe'; c2.style.color = '#1e3a8a'; c2.textContent = r.conservacion || '';
+  meta.append(c1, c2); card.appendChild(meta);
+  if (r.foto && typeof r.foto === 'string' && r.foto.indexOf('data:[STRIPPED] === 0) { const img = document.createElement('img'); img.src = r.foto; img.alt = 'Foto de ' + (r.nombre || 'objeto'); img.className = 'obj-img'; card.appendChild(img); }
+  const pLugar = document.createElement('p'); pLugar.style.cssText = 'font-size:.92rem;margin:4px 0'; pLugar.textContent = '📍 Lugar en UTECI: ' + (r.lugar || '');
+  const pDet = document.createElement('p'); pDet.style.cssText = 'font-size:.9rem;margin:4px 0;color:#475569'; pDet.textContent = 'Detalles: ' + (r.descripcion || '') + ' (' + (r.material || '') + ')';
   card.append(pLugar, pDet);
-  if (r.alumno) {
-    const pAutor = document.createElement('p');
-    pAutor.style.cssText = 'font-size:.85rem;color:#1d4ed8;margin-top:10px;font-weight:700';
-    pAutor.textContent = '👤 Reportado por: ' + r.alumno;
-    card.appendChild(pAutor);
-  }
-  if (esMaestro() && r.reportadoPor) {
-    const pMaestro = document.createElement('p');
-    pMaestro.style.cssText = 'font-size:.78rem;color:#64748b;margin:4px 0';
-    pMaestro.textContent = 'Registrado en sesión por: ' + r.reportadoPor + ' (' + (r.reportadoPorRol === 'maestro' ? 'Maestro / Directivo' : 'Estudiante') + ')';
-    card.appendChild(pMaestro);
-  }
+  if (r.alumno) { const pAutor = document.createElement('p'); pAutor.style.cssText = 'font-size:.85rem;color:#1d4ed8;margin-top:10px;font-weight:700'; pAutor.textContent = '👤 Reportado por: ' + r.alumno; card.appendChild(pAutor); }
+  if (esMaestro() && r.reportadoPor) { const pMaestro = document.createElement('p'); pMaestro.style.cssText = 'font-size:.78rem;color:#64748b;margin:4px 0'; pMaestro.textContent = 'Registrado en sesión por: ' + r.reportadoPor + ' (' + (r.reportadoPorRol === 'maestro' ? 'Maestro / Directivo' : 'Estudiante') + ')'; card.appendChild(pMaestro); }
   if (!compacto) {
-    const fila = document.createElement('div');
-    fila.className = 'btn-row';
+    const fila = document.createElement('div'); fila.className = 'btn-row';
     if (esMaestro() && r.estado !== 'Entregado') {
-      const btnEntregado = document.createElement('button');
-      btnEntregado.type = 'button';
-      btnEntregado.className = 'btn btn-green btn-small';
-      btnEntregado.textContent = '✅ Marcar como Entregado';
-      btnEntregado.addEventListener('click', () => {
-        if (confirm('¿Este objeto ya fue entregado a su dueño?')) {
-          const item = registros.find(x => x.id === r.id);
-          if (item) { item.estado = 'Entregado'; guardar(); renderLista(); }
-        }
-      });
+      const btnEntregado = document.createElement('button'); btnEntregado.type = 'button'; btnEntregado.className = 'btn btn-green btn-small'; btnEntregado.textContent = '✅ Marcar como Entregado';
+      btnEntregado.addEventListener('click', () => { if (confirm('¿Este objeto ya fue entregado a su dueño?')) { const item = registros.find(x => x.id === r.id); if (item) { item.estado = 'Entregado'; guardar(); renderLista(); } } });
       fila.appendChild(btnEntregado);
     }
     if (esMaestro()) {
-      const btnBorrar = document.createElement('button');
-      btnBorrar.type = 'button';
-      btnBorrar.className = 'btn btn-danger btn-small';
-      btnBorrar.textContent = 'Eliminar';
-      btnBorrar.addEventListener('click', () => {
-        if (confirm('¿Eliminar este registro? Solo maestros / directivos pueden hacerlo.')) {
-          registros = registros.filter(x => x.id !== r.id);
-          guardar();
-          renderLista();
-        }
-      });
+      const btnBorrar = document.createElement('button'); btnBorrar.type = 'button'; btnBorrar.className = 'btn btn-danger btn-small'; btnBorrar.textContent = 'Eliminar';
+      btnBorrar.addEventListener('click', () => { if (confirm('¿Eliminar este registro? Solo maestros / directivos pueden hacerlo.')) { registros = registros.filter(x => x.id !== r.id); guardar(); renderLista(); } });
       fila.appendChild(btnBorrar);
     }
-    if (!esMaestro()) {
-      const info = document.createElement('p');
-      info.style.cssText = 'font-size:.8rem;color:#64748b;margin-top:10px';
-      info.textContent = 'Si este objeto es tuyo, avísale a tu maestro u orientador para que lo marque como entregado.';
-      card.appendChild(info);
-    }
+    if (!esMaestro()) { const info = document.createElement('p'); info.style.cssText = 'font-size:.8rem;color:#64748b;margin-top:10px'; info.textContent = 'Si este objeto es tuyo, avísale a tu maestro u orientador para que lo marque como entregado.'; card.appendChild(info); }
     if (fila.children.length > 0) card.appendChild(fila);
   }
   return card;
 }
-function guardar() {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(registros)); }
-  catch (err) { alert('No se pudo guardar. El almacenamiento esta lleno.'); }
-}
+function guardar() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(registros)); } catch (err) { alert('No se pudo guardar. El almacenamiento esta lleno.'); } }
 function getFiltrados() {
   const q = limpiarTexto($('busqueda').value, 60).toLowerCase();
   const est = $('filtroEstado').value;
   const cat = $('filtroCategoria').value;
-  return registros.filter(r => {
-    if (est && r.estado !== est) return false;
-    if (cat && r.categoria !== cat) return false;
-    if (!q) return true;
-    const texto = ((r.nombre || '') + ' ' + (r.lugar || '') + ' ' + (r.descripcion || '') + ' ' + (r.categoria || '')).toLowerCase();
-    return texto.includes(q);
-  });
+  return registros.filter(r => { if (est && r.estado !== est) return false; if (cat && r.categoria !== cat) return false; if (!q) return true; const texto = ((r.nombre || '') + ' ' + (r.lugar || '') + ' ' + (r.descripcion || '') + ' ' + (r.categoria || '')).toLowerCase(); return texto.includes(q); });
 }
 function actualizarStats() {
   const total = registros.length;
   const enc = registros.filter(r => r.estado === 'Encontrado').length;
   const per = registros.filter(r => r.estado === 'Perdido').length;
   const ent = registros.filter(r => r.estado === 'Entregado').length;
-  $('stat-total').textContent = total;
-  $('stat-encontrados').textContent = enc;
-  $('stat-perdidos').textContent = per;
-  $('stat-entregados').textContent = ent;
-  $('stat-total-home').textContent = total;
-  $('stat-encontrados-home').textContent = enc;
-  $('stat-perdidos-home').textContent = per;
-  $('stat-entregados-home').textContent = ent;
-  $('panel-total').textContent = total;
-  $('panel-encontrados').textContent = enc;
-  $('panel-perdidos').textContent = per;
-  $('panel-entregados').textContent = ent;
+  $('stat-total').textContent = total; $('stat-encontrados').textContent = enc; $('stat-perdidos').textContent = per; $('stat-entregados').textContent = ent;
+  $('stat-total-home').textContent = total; $('stat-encontrados-home').textContent = enc; $('stat-perdidos-home').textContent = per; $('stat-entregados-home').textContent = ent;
+  $('panel-total').textContent = total; $('panel-encontrados').textContent = enc; $('panel-perdidos').textContent = per; $('panel-entregados').textContent = ent;
   $('count').textContent = total;
   const pendientes = enc + per;
   $('panel-pendientes').textContent = pendientes + ' objetos están esperando a su dueño.';
   const hoyCount = registros.filter(r => r.fecha === hoy).length;
   $('panel-hoy').textContent = hoyCount + ' objetos el día de hoy.';
   if (registros.length > 0) {
-    const lugares = {};
-    registros.forEach(r => { lugares[r.lugar || 'Sin lugar'] = (lugares[r.lugar || 'Sin lugar'] || 0) + 1; });
-    let topLugar = 'Sin datos';
-    let maxL = 0;
-    Object.keys(lugares).forEach(k => { if (lugares[k] > maxL) { maxL = lugares[k]; topLugar = k; } });
+    const lugares = {}; registros.forEach(r => { lugares[r.lugar || 'Sin lugar'] = (lugares[r.lugar || 'Sin lugar'] || 0) + 1; });
+    let topLugar = 'Sin datos'; let maxL = 0; Object.keys(lugares).forEach(k => { if (lugares[k] > maxL) { maxL = lugares[k]; topLugar = k; } });
     $('panel-lugar').textContent = topLugar + ' (' + maxL + ' objetos)';
-    const quienes = {};
-    registros.forEach(r => { if (r.reportadoPor) quienes[r.reportadoPor] = (quienes[r.reportadoPor] || 0) + 1; });
-    let topQ = 'Sin datos';
-    let maxQ = 0;
-    Object.keys(quienes).forEach(k => { if (quienes[k] > maxQ) { maxQ = quienes[k]; topQ = k; } });
+    const quienes = {}; registros.forEach(r => { if (r.reportadoPor) quienes[r.reportadoPor] = (quienes[r.reportadoPor] || 0) + 1; });
+    let topQ = 'Sin datos'; let maxQ = 0; Object.keys(quienes).forEach(k => { if (quienes[k] > maxQ) { maxQ = quienes[k]; topQ = k; } });
     $('panel-quien').textContent = topQ + ' (' + maxQ + ' reportes)';
   }
 }
 function renderLista() {
   actualizarStats();
-  const cont = $('listaRegistros');
-  cont.replaceChildren();
+  const cont = $('listaRegistros'); cont.replaceChildren();
   const lista = getFiltrados();
-  if (lista.length === 0) {
-    const vacio = document.createElement('div');
-    vacio.className = 'card empty';
-    const big = document.createElement('div');
-    big.className = 'empty-big';
-    big.textContent = '🔍';
-    const txt = document.createElement('div');
-    txt.textContent = registros.length === 0 ? 'Aun no hay objetos registrados en UTECI.' : 'No hay resultados con esos filtros.';
-    vacio.append(big, txt);
-    cont.appendChild(vacio);
-  } else {
-    lista.forEach(r => cont.appendChild(crearTarjeta(r, false)));
-  }
-  const home = $('ultimosHome');
-  home.replaceChildren();
-  if (registros.length === 0) {
-    const p = document.createElement('p');
-    p.style.color = '#64748b';
-    p.style.fontSize = '.88rem';
-    p.textContent = 'Aun no hay objetos. Se el primero en registrar uno.';
-    home.appendChild(p);
-  } else {
-    registros.slice(0, 3).forEach(r => home.appendChild(crearTarjeta(r, true)));
-  }
-  const panelLista = $('panel-lista');
-  panelLista.replaceChildren();
-  if (registros.length === 0) {
-    const p = document.createElement('p');
-    p.style.color = '#64748b';
-    p.textContent = 'Sin registros para revisar.';
-    panelLista.appendChild(p);
-  } else {
-    registros.slice(0, 5).forEach(r => panelLista.appendChild(crearTarjeta(r, true)));
-  }
+  if (lista.length === 0) { const vacio = document.createElement('div'); vacio.className = 'card empty'; const big = document.createElement('div'); big.className = 'empty-big'; big.textContent = '🔍'; const txt = document.createElement('div'); txt.textContent = registros.length === 0 ? 'Aun no hay objetos registrados en UTECI.' : 'No hay resultados con esos filtros.'; vacio.append(big, txt); cont.appendChild(vacio); }
+  else { lista.forEach(r => cont.appendChild(crearTarjeta(r, false))); }
+  const home = $('ultimosHome'); home.replaceChildren();
+  if (registros.length === 0) { const p = document.createElement('p'); p.style.color = '#64748b'; p.style.fontSize = '.88rem'; p.textContent = 'Aun no hay objetos. Se el primero en registrar uno.'; home.appendChild(p); }
+  else { registros.slice(0, 3).forEach(r => home.appendChild(crearTarjeta(r, true))); }
+  const panelLista = $('panel-lista'); panelLista.replaceChildren();
+  if (registros.length === 0) { const p = document.createElement('p'); p.style.color = '#64748b'; p.textContent = 'Sin registros para revisar.'; panelLista.appendChild(p); }
+  else { registros.slice(0, 5).forEach(r => panelLista.appendChild(crearTarjeta(r, true))); }
 }
 function switchTab(tab) {
   if (!sesion) { mostrarLogin(); return; }
   if (tab === 'panel' && !esMaestro()) { tab = 'home'; alert('Solo maestros, orientadores y directora pueden ver el Panel.'); }
   const mapa = { home:'view-home', form:'view-form', list:'view-list', search:'view-list', help:'view-help', panel:'view-panel' };
-  ['view-home','view-form','view-list','view-help','view-panel'].forEach(id => {
-    $(id).classList.toggle('hidden', id !== mapa[tab]);
-  });
+  ['view-home','view-form','view-list','view-help','view-panel'].forEach(id => { $(id).classList.toggle('hidden', id !== mapa[tab]); });
   $('m-home').classList.toggle('active', tab === 'home');
   $('m-form').classList.toggle('active', tab === 'form');
   $('m-list').classList.toggle('active', tab === 'list');
@@ -842,9 +697,7 @@ $('tab-list').addEventListener('click', () => switchTab('list'));
 $('tab-search').addEventListener('click', () => switchTab('search'));
 $('tab-help').addEventListener('click', () => switchTab('help'));
 $('tab-panel').addEventListener('click', () => switchTab('panel'));
-document.querySelectorAll('[data-go]').forEach(btn => {
-  btn.addEventListener('click', () => switchTab(btn.getAttribute('data-go')));
-});
+document.querySelectorAll('[data-go]').forEach(btn => { btn.addEventListener('click', () => switchTab(btn.getAttribute('data-go'))); });
 $('btnVerLista').addEventListener('click', () => switchTab('list'));
 $('busqueda').addEventListener('input', renderLista);
 $('filtroEstado').addEventListener('change', renderLista);
@@ -854,24 +707,17 @@ document.querySelectorAll('.cat-filter').forEach(btn => {
     $('filtroCategoria').value = btn.getAttribute('data-cat');
     document.querySelectorAll('.cat-filter').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
-    switchTab('list');
-    renderLista();
+    switchTab('list'); renderLista();
   });
 });
 $('btnLimpiarFiltros').addEventListener('click', () => {
-  $('busqueda').value = '';
-  $('filtroEstado').value = '';
-  $('filtroCategoria').value = '';
+  $('busqueda').value = ''; $('filtroEstado').value = ''; $('filtroCategoria').value = '';
   document.querySelectorAll('.cat-filter').forEach(b => b.classList.remove('active'));
   renderLista();
 });
 $('btnBorrarTodo').addEventListener('click', () => {
   if (!esMaestro()) { alert('Solo maestros / directivos pueden borrar todo.'); return; }
-  if (confirm('¿Borrar TODOS los registros de este dispositivo? No se puede deshacer.')) {
-    registros = [];
-    localStorage.removeItem(STORAGE_KEY);
-    renderLista();
-  }
+  if (confirm('¿Borrar TODOS los registros de este dispositivo? No se puede deshacer.')) { registros = []; localStorage.removeItem(STORAGE_KEY); renderLista(); }
 });
 if (sesion && sesion.rol) { mostrarApp(); } else { mostrarLogin(); }
 </script>
