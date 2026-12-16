@@ -12,7 +12,7 @@ body{margin:0;background:#eef4ff}
 .auth-logo{width:58px;height:58px;background:#facc15;color:#1e3a8a;border-radius:16px;display:grid;place-items:center;font-weight:900;font-size:1.5rem;margin:0 auto}
 .cred-box{background:#eff6ff;border:2px dashed #93c5fd;border-radius:14px;padding:12px;font-size:.82rem;color:#1e3a8a;text-align:center;margin-top:12px}
 .auth-tabs{display:flex;gap:8px;margin-top:16px}
-.auth-tabs button{flex:1;border:2px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;padding:12px;border-radius:999px;font-weight:900;cursor:pointer;pointer-events:auto;position:relative;z-index:10}
+.auth-tabs button{flex:1;border:2px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;padding:12px;border-radius:999px;font-weight:900;cursor:pointer}
 .auth-tabs button.active{background:#1d4ed8;color:#fff}
 label{display:block;font-weight:700;margin-top:14px;color:#1e3a8a;font-size:.85rem}
 input,select,textarea{width:100%;padding:12px;border:2px solid #bfdbfe;border-radius:12px;font-size:1rem;background:#f8fafc}
@@ -47,20 +47,17 @@ input,select,textarea{width:100%;padding:12px;border:2px solid #bfdbfe;border-ra
 </head>
 <body>
 
-<!-- 1) PRIMERO LOGIN -->
 <div id="view-auth" class="auth-wrap">
   <div class="auth-card">
     <div class="auth-logo">U</div>
     <h2 style="text-align:center;color:#1e3a8a;margin:12px 0 4px">UTECI Bachillerato</h2>
     <p style="text-align:center;color:#64748b;margin:0">Objetos Perdidos y Encontrados</p>
-    <div class="cred-box">🎓 Credencial oficial UTECI<br>Escribe los datos tal como están en tu credencial.</div>
-
+    <div class="cred-box">🎓 Credencial oficial UTECI<br>Escribe los datos tal como están en tu credencial.<br><small>🚫 App escolar: sin malas palabras.</small></div>
     <div class="auth-tabs">
       <button type="button" id="tab-login" class="active" onclick="showAuthTab('login')">Iniciar sesión</button>
       <button type="button" id="tab-register" onclick="showAuthTab('register')">Crear cuenta</button>
       <button type="button" id="tab-teacher" onclick="showAuthTab('teacher')">👨‍🏫 Maestro</button>
     </div>
-
     <form id="formLogin" onsubmit="return false">
       <label>CLAVE</label><input id="loginClave" placeholder="Escribe tu CLAVE">
       <label>RVOE</label><input id="loginRvoe" placeholder="Escribe tu RVOE">
@@ -69,7 +66,6 @@ input,select,textarea{width:100%;padding:12px;border:2px solid #bfdbfe;border-ra
       <button type="button" class="btn" onclick="hacerLogin()">Entrar a UTECI →</button>
       <p style="text-align:center"><button type="button" onclick="showAuthTab('register')" style="background:none;border:none;color:#1d4ed8;font-weight:800;cursor:pointer">¿No tienes cuenta? Crear cuenta</button></p>
     </form>
-
     <form id="formRegister" class="hidden" onsubmit="return false">
       <label>Nombre</label><input id="regNombre" placeholder="Escribe tu nombre">
       <label>CLAVE</label><input id="regClave" placeholder="Escribe tu CLAVE">
@@ -80,7 +76,6 @@ input,select,textarea{width:100%;padding:12px;border:2px solid #bfdbfe;border-ra
       <button type="button" class="btn btn-yellow" onclick="hacerRegistro()">Crear mi cuenta →</button>
       <p style="text-align:center"><button type="button" onclick="showAuthTab('login')" style="background:none;border:none;color:#1d4ed8;font-weight:800;cursor:pointer">¿Ya tienes cuenta? Iniciar sesión</button></p>
     </form>
-
     <form id="formTeacher" class="hidden" onsubmit="return false">
       <label>Nombre del maestro</label><input id="teacherNombre" placeholder="Escribe tu nombre">
       <label>PIN de supervisión</label><input id="teacherPin" type="password" placeholder="Escribe tu PIN de supervisión" inputmode="numeric">
@@ -91,9 +86,8 @@ input,select,textarea{width:100%;padding:12px;border:2px solid #bfdbfe;border-ra
   </div>
 </div>
 
-<!-- 2) DESPUÉS LA PÁGINA -->
 <div id="view-app" class="hidden">
-<div class="topbar"><div><b>UTECI BACHILLERATO</b><br><small>Objetos Perdidos</small></div><div><b id="profileName">Usuario</b> <button id="btnLogout" onclick="cerrarSesion()" style="background:#fff;border:none;border-radius:999px;padding:6px 10px;font-weight:800;color:#1e3a8a;cursor:pointer">Salir</button></div></div>
+<div class="topbar"><div><b>UTECI BACHILLERATO</b><br><small>Objetos Perdidos</small></div><div><b id="profileName">Usuario</b> <button onclick="cerrarSesion()" style="background:#fff;border:none;border-radius:999px;padding:6px 10px;font-weight:800;color:#1e3a8a;cursor:pointer">Salir</button></div></div>
 <nav class="menu-top">
   <button id="m-home" class="active" onclick="switchTab('home')">🏠 Inicio</button>
   <button id="m-form" onclick="switchTab('form')">➕ Registrar</button>
@@ -115,9 +109,9 @@ input,select,textarea{width:100%;padding:12px;border:2px solid #bfdbfe;border-ra
     <button class="cat-card" onclick="switchTab('search')"><b>🔍 Buscar</b></button>
   </div></div>
   <div class="card"><h3>⭐ Últimos objetos</h3><div id="ultimosHome"></div><button class="btn btn-yellow" onclick="switchTab('list')">Ver todos →</button></div>
-  <div class="card"><h3>📚 Reglas</h3><p>1. Solo foto del objeto.<br>2. Solo iniciales.<br>3. No groserías.</p></div>
+  <div class="card"><h3>📚 Reglas</h3><p>1. Solo foto del objeto.<br>2. Solo iniciales.<br>3. 🚫 Sin malas palabras, es app escolar.</p></div>
 </div>
-<div id="view-form" class="hidden"><div class="card"><h3>✨ Nuevo Registro</h3><p>No nombres completos. No groserías.</p>
+<div id="view-form" class="hidden"><div class="card"><h3>✨ Nuevo Registro</h3><p>No nombres completos. 🚫 Sin malas palabras, es app escolar.</p>
   <label>Estado</label><select id="estado"><option>Encontrado</option><option>Perdido</option></select>
   <label>📸 Foto</label><input type="file" id="foto" accept="image/jpeg,image/png,image/webp"><img id="preview" class="preview-img"><div id="fotoError" class="error"></div>
   <label>Nombre del objeto</label><input id="nombre" placeholder="Ej. Termo azul" maxlength="60">
@@ -139,21 +133,47 @@ input,select,textarea{width:100%;padding:12px;border:2px solid #bfdbfe;border-ra
   <div id="listaRegistros"></div>
   <div class="card"><button class="btn" style="background:#dc2626" onclick="borrarTodo()">🗑️ Borrar todos</button></div>
 </div>
-<div id="view-teacher" class="hidden"><div class="card"><h3>👨‍🏫 Supervisión de Maestros</h3><p>Bienvenido/a, <b id="teacherNameLabel">Maestro</b>. Puedes marcar entregado y borrar.</p><div class="stats"><div class="stat"><b id="stat-total-t">0</b><br>TOTAL</div><div class="stat"><b id="stat-encontrados-t">0</b><br>ENCONTRADOS</div><div class="stat"><b id="stat-perdidos-t">0</b><br>PERDIDOS</div><div class="stat"><b id="stat-entregados-t">0</b><br>ENTREGADOS</div></div><button class="btn" style="background:#dc2626" onclick="cerrarSupervision()">Cerrar supervisión</button></div><div id="listaMaestro"></div></div>
-<div id="view-help" class="hidden"><div class="card"><h3>❓ Ayuda</h3><p>Perdí algo: busca por nombre o lugar.<br>Encontré algo: regístralo y entrégalo en control escolar.<br>Privacidad: solo iniciales.</p><button class="btn" onclick="switchTab('form')">Registrar ahora</button></div></div>
+<div id="view-teacher" class="hidden"><div class="card"><h3>👨‍🏫 Supervisión de Maestros</h3><p>Bienvenido/a, <b id="teacherNameLabel">Maestro</b>. Puedes marcar entregado y borrar publicaciones con malas palabras.</p><div class="stats"><div class="stat"><b id="stat-total-t">0</b><br>TOTAL</div><div class="stat"><b id="stat-encontrados-t">0</b><br>ENCONTRADOS</div><div class="stat"><b id="stat-perdidos-t">0</b><br>PERDIDOS</div><div class="stat"><b id="stat-entregados-t">0</b><br>ENTREGADOS</div></div><button class="btn" style="background:#dc2626" onclick="cerrarSupervision()">Cerrar supervisión</button></div><div id="listaMaestro"></div></div>
+<div id="view-help" class="hidden"><div class="card"><h3>❓ Ayuda</h3><p>Perdí algo: busca por nombre o lugar.<br>Encontré algo: regístralo y entrégalo en control escolar.<br>Privacidad: solo iniciales.<br>🚫 Sin malas palabras, es app escolar.</p><button class="btn" onclick="switchTab('form')">Registrar ahora</button></div></div>
 </div>
 <nav class="nav"><button id="tab-home" class="active" onclick="switchTab('home')">🏠<br>Inicio</button><button id="tab-form" onclick="switchTab('form')">➕<br>Registrar</button><button id="tab-list" onclick="switchTab('list')">📋<br>Ver (<span id="count">0</span>)</button><button id="tab-search" onclick="switchTab('search')">🔍<br>Buscar</button><button id="tab-help" onclick="switchTab('help')">❓<br>Ayuda</button></nav>
 </div>
 
 <script>
 const CLAVE_OFICIAL='EMS 3/360', RVOE_OFICIAL='24/1674', PIN_MAESTRO='7667';
-const PALABRAS=['tonto','tonta','idiota','estupido','estupida','menso','mensa','burro','burra','grosero','chismoso'];
+// FILTRO ESCOLAR FUERTE - bloquea insultos y malas palabras en todos los campos
+// La lista incluye insultos suaves + insultos fuertes de uso escolar. El maestro puede agregar más palabras aquí.
+const PALABRAS_PROHIBIDAS=[
+'tonto','tonta','idiota','estupido','estupida','menso','mensa','burro','burra','imbecil','tarado','tarada','bobo','boba','grosero','grosera','chismoso','chismosa','tramposo','tramposa','odioso','odiosa','maldito','maldita','feo','fea','gordo','gorda','enano','enana','bruto','bruta','necio','necia','torpe','inutil',
+'pendejo','pendeja','pendejos','pendejas',
+'puto','puta','putos','putas',
+'cabrón','cabron','cabrona','cabrones',
+'chingar','chinga','chingado','chingada','chingados',
+'joder','jodido','jodida',
+'coño','coño',
+'mierda','mierdas',
+'carajo','carajos',
+'verga','vergas',
+'culero','culera','culeros',
+'baboso','babosa','babosos',
+'maricon','maricona','maricones',
+'pinche','pinches',
+'pendejada','pendejadas',
+'putada','putadas',
+'cabronada','chingadera','chingaderas','jodida','jodidas','mierdero'
+];
 let registros=[]; try{registros=JSON.parse(localStorage.getItem('objetos_edu_v2')||'[]')}catch(e){registros=[]}
 let esMaestro=false, imagenBase64='';
 const $=id=>document.getElementById(id);
 const hoy=new Date().toISOString().slice(0,10); $('fecha').value=hoy; $('fecha').max=hoy;
 function norm(v){return String(v||'').toUpperCase().replace(/\s+/g,' ').trim();}
-function groseria(t){const x=' '+String(t||'').toLowerCase()+' '; return PALABRAS.some(p=>x.includes(p));}
+function tieneMalaPalabra(texto){
+  const limpio=' '+String(texto||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ')+' ';
+  return PALABRAS_PROHIBIDAS.some(p=>{
+    const pp=' '+p.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')+' ';
+    return limpio.includes(pp) || limpio.includes(pp.trim()+'s ');
+  });
+}
 function getUsers(){try{return JSON.parse(localStorage.getItem('uteci_users_v1')||'[]')}catch(e){return[]}}
 function showAuthTab(m){
   $('tab-login').classList.toggle('active',m==='login');
@@ -176,7 +196,7 @@ function enterApp(nombre,maestro){
 function hacerRegistro(){
   const nombre=$('regNombre').value.trim(), clave=norm($('regClave').value), rvoe=norm($('regRvoe').value), pin=$('regPin').value.trim(), pin2=$('regPin2').value.trim();
   if(!nombre){$('regError').textContent='Pon tu nombre.';return;}
-  if(groseria(nombre)){ $('regError').textContent='Palabra no permitida.';return;}
+  if(tieneMalaPalabra(nombre)){ $('regError').textContent='🚫 No se permiten malas palabras, es una app escolar.';return;}
   if(clave!==CLAVE_OFICIAL){$('regError').textContent='CLAVE incorrecta. Revisa tu credencial.';return;}
   if(rvoe!==RVOE_OFICIAL){$('regError').textContent='RVOE incorrecto. Revisa tu credencial.';return;}
   if(pin.length<4){$('regError').textContent='PIN mínimo 4 dígitos.';return;}
@@ -197,6 +217,7 @@ function hacerLogin(){
 function hacerMaestro(){
   const nombre=$('teacherNombre').value.trim(), pin=$('teacherPin').value.trim();
   if(!nombre){$('teacherError').textContent='Pon tu nombre.';return;}
+  if(tieneMalaPalabra(nombre)){ $('teacherError').textContent='🚫 No se permiten malas palabras, es una app escolar.';return;}
   if(pin!==PIN_MAESTRO){$('teacherError').textContent='PIN de supervisión incorrecto.';return;}
   $('teacherNameLabel').textContent=nombre; enterApp(nombre,true);
 }
@@ -208,7 +229,7 @@ $('foto').addEventListener('change',function(e){const f=e.target.files[0]; if(!f
 function guardarObjeto(){
   const n={id:Date.now()+'-'+Math.random().toString(36).slice(2,6),estado:$('estado').value,foto:imagenBase64,nombre:limpiar($('nombre').value,60),categoria:$('categoria').value,descripcion:limpiar($('descripcion').value,200),material:limpiar($('material').value,80),lugar:limpiar($('lugar').value,80),fecha:$('fecha').value,conservacion:$('conservacion').value,alumno:limpiar($('alumno').value,30)};
   if(!n.nombre||!n.lugar){$('formError').textContent='Faltan nombre y lugar.';return;}
-  if(groseria(n.nombre+' '+n.descripcion+' '+n.lugar+' '+n.alumno)){ $('formError').textContent='No se permiten groserías.';return;}
+  if(tieneMalaPalabra(n.nombre+' '+n.descripcion+' '+n.lugar+' '+n.alumno+' '+n.material)){ $('formError').textContent='🚫 No se permiten malas palabras, es una app escolar. Cambia el texto.';return;}
   registros.unshift(n); localStorage.setItem('objetos_edu_v2',JSON.stringify(registros)); imagenBase64=''; $('preview').style.display='none'; renderLista(); switchTab('list');
 }
 function crearTarjeta(r,compacto,maestro){
