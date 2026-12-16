@@ -1,59 +1,193 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Objetos Perdidos Escolar</title>
-  <meta name="theme-color" content="#2563eb" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; form-action 'self'">
-  <meta name="referrer" content="no-referrer">
-  <style>
-    :root { --primary: #2563eb; --bg: #f1f5f9; --card: #ffffff; --text: #0f172a; --danger: #dc2626; }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 80px; }
-    header { background: var(--primary); color: white; padding: 16px; text-align: center; font-weight: bold; font-size: 1.2rem; position: sticky; top: 0; z-index: 10; }
-    .container { max-width: 500px; margin: 0 auto; padding: 16px; }
-    .card { background: var(--card); border-radius: 16px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 16px; }
-    label { display: block; font-size: 0.85rem; font-weight: 600; margin-top: 12px; margin-bottom: 4px; color: #334155; }
-    input, select, textarea { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 1rem; }
-    .btn { width: 100%; background: var(--primary); color: white; border: none; padding: 14px; border-radius: 12px; font-size: 1rem; font-weight: bold; margin-top: 16px; cursor: pointer; }
-    .btn-danger { background: var(--danger); }
-    .btn-small { width: auto; padding: 8px 12px; font-size: 0.85rem; margin-top: 10px; }
-    .preview-img { width: 100%; max-height: 200px; object-fit: cover; border-radius: 10px; margin-top: 8px; display: none; }
-    .badge { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: bold; }
-    .perdido { background: #fee2e2; color: #b91c1c; }
-    .encontrado { background: #dcfce7; color: #15803d; }
-    .nav { position: fixed; bottom: 0; left: 0; right: 0; background: white; display: flex; border-top: 1px solid #e2e8f0; height: 65px; }
-    .nav button { flex: 1; background: none; border: none; font-size: 0.9rem; font-weight: 600; color: #64748b; cursor: pointer; }
-    .nav button.active { color: var(--primary); }
-    .hidden { display: none; }
-    .notice { font-size: 0.82rem; color: #475569; background: #eff6ff; padding: 10px; border-radius: 10px; }
-    .error { font-size: 0.85rem; color: #b91c1c; margin-top: 6px; min-height: 18px; }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>UTECI Bachillerato - Objetos Perdidos</title>
+<meta name="theme-color" content="#1e40af" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<style>
+:root{
+--blue-900:#1e3a8a; --blue-700:#1d4ed8; --blue-500:#2563eb; --blue-100:#dbeafe; --blue-50:#eff6ff;
+--yellow-400:#facc15; --yellow-300:#fde047; --yellow-100:#fef9c3;
+--bg:#eef4ff; --card:#ffffff; --text:#0f172a; --muted:#475569; --danger:#dc2626; --green:#15803d; --green-bg:#dcfce7; --red-bg:#fee2e2; --red:#b91c1c;
+}
+*{box-sizing:border-box;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+body{margin:0;background:var(--bg);color:var(--text);padding-bottom:92px}
+.topbar{background:var(--blue-900);color:white;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:30}
+.topbar-left{display:flex;align-items:center;gap:10px}
+.logo{width:42px;height:42px;background:var(--yellow-400);color:var(--blue-900);border-radius:12px;display:grid;place-items:center;font-weight:900;font-size:1.1rem;box-shadow:0 4px 10px rgba(0,0,0,.2)}
+.topbar b{font-size:.95rem;line-height:1.1;display:block}
+.topbar small{font-size:.72rem;opacity:.85}
+.topbar-right{background:white;color:var(--blue-900);font-weight:800;font-size:.72rem;padding:6px 10px;border-radius:999px}
+.menu-top{background:white;display:flex;gap:6px;padding:10px 12px;position:sticky;top:62px;z-index:25;border-bottom:2px solid #dbeafe;overflow-x:auto;white-space:nowrap}
+.menu-top button{border:2px solid #bfdbfe;background:#eff6ff;color:var(--blue-700);padding:9px 14px;border-radius:999px;font-weight:800;cursor:pointer;font-size:.86rem}
+.menu-top button.active{background:var(--blue-700);color:white;border-color:var(--blue-700)}
+.hero{background:linear-gradient(135deg,#1e3a8a 0%,#1d4ed8 52%,#2563eb 100%);color:white;border-radius:24px;padding:26px 20px 22px;position:relative;overflow:hidden;margin-bottom:16px;border-bottom:6px solid var(--yellow-400)}
+.hero:before{content:"";position:absolute;width:180px;height:180px;background:var(--yellow-400);opacity:.25;border-radius:50%;right:-55px;top:-75px}
+.hero:after{content:"";position:absolute;width:110px;height:110px;background:white;opacity:.12;border-radius:50%;left:-30px;bottom:-45px}
+.hero-badge{display:inline-block;background:var(--yellow-400);color:#1e3a8a;padding:6px 12px;border-radius:999px;font-size:.74rem;font-weight:900;position:relative}
+.hero h1{font-size:1.65rem;line-height:1.15;margin:12px 0 8px;position:relative}
+.hero h1 span{color:var(--yellow-300)}
+.hero p{font-size:.92rem;opacity:.92;line-height:1.45;margin:0;position:relative}
+.hero-actions{display:flex;gap:10px;margin-top:16px;position:relative;flex-wrap:wrap}
+.btn-hero{flex:1;border:none;padding:13px;border-radius:14px;font-weight:900;cursor:pointer;font-size:.92rem}
+.btn-hero.yellow{background:var(--yellow-400);color:#1e3a8a}
+.btn-hero.white{background:white;color:var(--blue-900)}
+.btn-hero.outline{background:transparent;color:white;border:2px solid white}
+.hero-mini{display:flex;gap:8px;margin-top:14px;position:relative;flex-wrap:wrap}
+.hero-mini span{background:rgba(255,255,255,.18);padding:6px 10px;border-radius:999px;font-size:.74rem;font-weight:700}
+.container{max-width:580px;margin:0 auto;padding:14px}
+.card{background:var(--card);border-radius:20px;padding:18px;box-shadow:0 8px 24px rgba(30,58,138,.10);margin-bottom:16px;border:1px solid #dbeafe}
+.card-yellow{border-top:6px solid var(--yellow-400)}
+.card-blue{border-top:6px solid var(--blue-500)}
+h3{margin-top:0}
+label{display:block;font-size:.85rem;font-weight:700;margin-top:14px;margin-bottom:5px;color:#1e3a8a}
+input,select,textarea{width:100%;padding:12px;border:2px solid #bfdbfe;border-radius:12px;font-size:1rem;background:#f8fafc;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--blue-500);background:white;box-shadow:0 0 0 3px #dbeafe}
+.btn{width:100%;background:var(--blue-700);color:white;border:none;padding:14px;border-radius:14px;font-size:1rem;font-weight:800;margin-top:16px;cursor:pointer;box-shadow:0 6px 14px rgba(29,78,216,.25)}
+.btn:hover{background:var(--blue-900)}
+.btn-yellow{background:var(--yellow-400);color:#1e3a8a;box-shadow:0 6px 14px rgba(250,204,21,.35)}
+.btn-danger{background:var(--danger);box-shadow:none}
+.btn-green{background:#16a34a;box-shadow:0 6px 14px rgba(22,163,74,.25)}
+.btn-small{width:auto;padding:9px 13px;font-size:.85rem;margin-top:10px}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap}
+.preview-img{width:100%;max-height:220px;object-fit:cover;border-radius:14px;margin-top:10px;display:none;border:3px solid var(--yellow-400)}
+.badge{display:inline-block;padding:5px 11px;border-radius:999px;font-size:.76rem;font-weight:800}
+.perdido{background:var(--red-bg);color:var(--red)}
+.encontrado{background:var(--green-bg);color:var(--green)}
+.entregado{background:#e0e7ff;color:#3730a3}
+.badge-cat{background:var(--yellow-100);color:#854d0e}
+.nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;border-top:2px solid #dbeafe;height:74px;z-index:40;box-shadow:0 -6px 20px rgba(0,0,0,.06)}
+.nav button{flex:1;background:none;border:none;font-size:.84rem;font-weight:700;color:#64748b;cursor:pointer;padding:6px 2px}
+.nav button.active{color:var(--blue-700)}
+.nav button.active span{display:block;width:34px;height:4px;background:var(--yellow-400);border-radius:99px;margin:4px auto 0}
+.hidden{display:none}
+.notice{font-size:.84rem;color:#1e3a8a;background:var(--blue-50);padding:12px;border-radius:12px;border-left:5px solid var(--yellow-400);line-height:1.45}
+.error{font-size:.85rem;color:#b91c1c;margin-top:6px;min-height:18px}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;margin-bottom:16px}
+.stat{background:white;border-radius:16px;padding:11px 6px;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.06);border-bottom:4px solid var(--yellow-400)}
+.stat b{display:block;font-size:1.25rem;color:var(--blue-900)}
+.stat span{font-size:.68rem;color:var(--muted);font-weight:800}
+.stat.blue{border-bottom-color:var(--blue-500)}
+.stat.green{border-bottom-color:#22c55e}
+.stat.red{border-bottom-color:#ef4444}
+.stat.purple{border-bottom-color:#8b5cf6}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.filters input,.filters select{margin-top:0}
+.obj-img{width:100%;max-height:190px;object-fit:cover;border-radius:14px;margin-bottom:10px;border:2px solid #e0e7ff}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.chip{font-size:.78rem;background:var(--blue-100);color:var(--blue-900);padding:4px 9px;border-radius:999px;font-weight:700}
+.empty{text-align:center;color:#64748b;padding:20px}
+.empty-big{font-size:2.2rem}
+.cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cat-card{background:#f8fafc;border:2px solid #dbeafe;border-radius:16px;padding:13px;text-align:left;cursor:pointer}
+.cat-card b{display:block;font-size:.9rem;color:var(--blue-900)}
+.cat-card small{color:var(--muted);font-size:.78rem}
+.cat-card.active{border-color:var(--blue-500);background:var(--blue-50);box-shadow:0 0 0 3px #dbeafe}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.info-box{background:var(--blue-50);border-radius:16px;padding:13px}
+.info-box b{color:var(--blue-900);font-size:.88rem}
+.info-box p{font-size:.82rem;color:var(--muted);margin:5px 0 0;line-height:1.4}
+.steps{margin:0;padding-left:18px;font-size:.9rem;line-height:1.6;color:#334155}
+.announce{background:var(--yellow-400);color:#1e3a8a;border-radius:16px;padding:13px 14px;font-weight:800;font-size:.88rem;display:flex;gap:10px;align-items:center}
+.announce small{display:block;font-weight:600;font-size:.78rem}
+</style>
 </head>
 <body>
 
-<header>📦 Registro de Objetos</header>
+<div class="topbar">
+  <div class="topbar-left">
+    <div class="logo">U</div>
+    <div><b>UTECI BACHILLERATO</b><small>Objetos Perdidos y Encontrados</small></div>
+  </div>
+  <div class="topbar-right">📦 UTECI</div>
+</div>
+
+<nav class="menu-top">
+  <button id="m-home" class="active" type="button">🏠 Inicio</button>
+  <button id="m-form" type="button">➕ Registrar</button>
+  <button id="m-list" type="button">📋 Ver Objetos</button>
+  <button id="m-search" type="button">🔍 Buscar</button>
+  <button id="m-help" type="button">❓ Ayuda</button>
+</nav>
 
 <div class="container">
-  <div id="view-form" class="card">
-    <h3 style="margin-top:0">Nuevo Registro</h3>
-    <p class="notice">Esta información queda guardada solo en este dispositivo. Por favor, no uses nombres completos de alumnos ni fotos donde aparezcan personas. Usa iniciales, por ejemplo S.M.</p>
+
+<div id="view-home">
+  <div class="hero">
+    <span class="hero-badge">✦ UTECI BACHILLERATO • COMUNIDAD</span>
+    <h1>¿Perdiste algo?<br><span>Nosotros te ayudamos a encontrarlo.</span></h1>
+    <p>Esta es la vitrina oficial de objetos perdidos y encontrados de UTECI Bachillerato. Todos pueden ver los objetos, registrar uno y ayudar a que regrese a su dueño.</p>
+    <div class="hero-actions">
+      <button class="btn-hero yellow" type="button" data-go="form">➕ Registrar objeto</button>
+      <button class="btn-hero white" type="button" data-go="list">📋 Ver objetos</button>
+      <button class="btn-hero outline" type="button" data-go="search">🔍 Buscar el mío</button>
+    </div>
+    <div class="hero-mini">
+      <span>✅ Todos pueden ver</span>
+      <span>🔒 Sin nombres completos</span>
+      <span>📸 Solo foto del objeto</span>
+    </div>
+  </div>
+
+  <div class="announce">
+    <span style="font-size:1.4rem">📣</span>
+    <div>¿Encontraste algo en UTECI?<small>Regístralo aquí para que su dueño lo encuentre más rápido.</small></div>
+  </div>
+
+  <div class="stats" style="margin-top:16px">
+    <div class="stat blue"><b id="stat-total-home">0</b><span>TOTAL</span></div>
+    <div class="stat green"><b id="stat-encontrados-home">0</b><span>ENCONTRADOS</span></div>
+    <div class="stat red"><b id="stat-perdidos-home">0</b><span>PERDIDOS</span></div>
+    <div class="stat purple"><b id="stat-entregados-home">0</b><span>ENTREGADOS</span></div>
+  </div>
+
+  <div class="card card-yellow">
+    <h3>🧭 ¿Qué quieres hacer hoy?</h3>
+    <div class="cat-grid">
+      <button class="cat-card" type="button" data-go="form"><span style="font-size:1.4rem">📝</span><b>Perdí algo</b><small>Publica tu objeto perdido</small></button>
+      <button class="cat-card" type="button" data-go="form"><span style="font-size:1.4rem">🎒</span><b>Encontré algo</b><small>Ayuda a que regrese</small></button>
+      <button class="cat-card" type="button" data-go="list"><span style="font-size:1.4rem">👀</span><b>Ver todo</b><small>Perdidos y encontrados</small></button>
+      <button class="cat-card" type="button" data-go="search"><span style="font-size:1.4rem">🔍</span><b>Buscar</b><small>Por nombre o lugar</small></button>
+    </div>
+  </div>
+
+  <div class="card card-blue">
+    <h3>⭐ Últimos objetos publicados</h3>
+    <p style="font-size:.86rem;color:#64748b;margin-top:-6px">Estos son los más recientes en UTECI. Toca Ver todo para explorarlos todos.</p>
+    <div id="ultimosHome"></div>
+    <button class="btn btn-yellow" type="button" data-go="list">Ver todos los objetos →</button>
+  </div>
+
+  <div class="card">
+    <h3>📚 Reglas de UTECI para usar esta app</h3>
+    <ol class="steps">
+      <li>Publica solo el objeto, nunca fotos de personas, credenciales o uniformes con nombre.</li>
+      <li>Usa solo iniciales, ejemplo S.M. Nunca nombres completos.</li>
+      <li>Para reclamar, describe el objeto y dónde lo perdiste. Si coincide, te lo entregan.</li>
+      <li>Si ya recuperaste tu objeto, márcalo como Entregado.</li>
+    </ol>
+  </div>
+</div>
+
+<div id="view-form" class="hidden">
+  <div class="card card-yellow">
+    <h3>✨ Nuevo Registro - UTECI</h3>
+    <p class="notice">Todo queda guardado solo en este dispositivo. Por favor, no uses nombres completos ni fotos donde aparezcan personas. Usa iniciales, por ejemplo S.M.</p>
     <form id="objForm" novalidate>
       <label for="estado">Estado</label>
       <select id="estado" required>
         <option value="Encontrado">🟢 Encontrado</option>
         <option value="Perdido">🔴 Perdido</option>
       </select>
-
-      <label for="foto">Foto del objeto (solo el objeto, sin personas)</label>
+      <label for="foto">📸 Foto del objeto (solo el objeto)</label>
       <input type="file" id="foto" accept="image/jpeg,image/png,image/webp" />
       <img id="preview" class="preview-img" alt="Vista previa" />
       <div id="fotoError" class="error" role="alert"></div>
-
       <label for="nombre">Nombre del objeto</label>
       <input type="text" id="nombre" placeholder="Ej. Termo azul" required maxlength="60" autocomplete="off" />
-
       <label for="categoria">Categoría</label>
       <select id="categoria">
         <option>Útiles escolares</option>
@@ -62,197 +196,262 @@
         <option>Contenedores / Comida</option>
         <option>Otro</option>
       </select>
-
       <label for="descripcion">Descripción física</label>
       <textarea id="descripcion" rows="2" placeholder="Color, marcas, detalles..." maxlength="200"></textarea>
-
       <label for="material">Dimensiones o material</label>
       <input type="text" id="material" placeholder="Ej. Acero inoxidable, 20 cm" maxlength="80" />
-
-      <label for="lugar">Lugar donde se encontró o perdió</label>
-      <input type="text" id="lugar" placeholder="Ej. Cancha de básquetbol" required maxlength="80" autocomplete="off" />
-
+      <label for="lugar">📍 Lugar en UTECI donde se encontró o perdió</label>
+      <input type="text" id="lugar" placeholder="Ej. Cancha, salón 3, cafetería" required maxlength="80" autocomplete="off" />
       <label for="fecha">Fecha</label>
       <input type="date" id="fecha" required />
-
       <label for="conservacion">Estado de conservación</label>
       <select id="conservacion">
         <option>Bueno</option>
         <option>Regular</option>
         <option>Dañado</option>
       </select>
-
-      <label for="alumno">Iniciales o apodo de quien reporta (opcional)</label>
+      <label for="alumno">Iniciales o apodo (opcional)</label>
       <input type="text" id="alumno" placeholder="Ej. S.M. / Equipo 3" maxlength="30" autocomplete="off" />
-
       <div id="formError" class="error" role="alert"></div>
-      <button type="submit" class="btn">Guardar en la App</button>
+      <button type="submit" class="btn">💾 Guardar en la App</button>
+      <button type="button" id="btnVerLista" class="btn btn-yellow">Ver objetos guardados →</button>
     </form>
-  </div>
-
-  <div id="view-list" class="hidden">
-    <div class="card">
-      <button id="btnBorrarTodo" class="btn btn-danger" type="button">Borrar todos los registros de este dispositivo</button>
-      <p style="font-size:0.82rem;color:#64748b">Esto borra los datos guardados en este celular o computadora. No se puede deshacer.</p>
-    </div>
-    <div id="listaRegistros"></div>
   </div>
 </div>
 
+<div id="view-list" class="hidden">
+  <div class="card card-blue">
+    <h3>👀 Todos pueden ver los objetos de UTECI</h3>
+    <p style="font-size:.86rem;color:#64748b;margin-top:-6px">Esta vitrina es pública dentro de la escuela. Si reconoces algo tuyo, repórtalo con tu maestro o en control escolar.</p>
+    <div class="stats" style="margin-top:12px">
+      <div class="stat blue"><b id="stat-total">0</b><span>TOTAL</span></div>
+      <div class="stat green"><b id="stat-encontrados">0</b><span>ENCONTRADOS</span></div>
+      <div class="stat red"><b id="stat-perdidos">0</b><span>PERDIDOS</span></div>
+      <div class="stat purple"><b id="stat-entregados">0</b><span>ENTREGADOS</span></div>
+    </div>
+    <h3 style="margin-bottom:10px">🔍 Buscar y filtrar</h3>
+    <div class="filters">
+      <input type="search" id="busqueda" placeholder="Buscar por nombre, lugar..." maxlength="60" autocomplete="off" />
+      <select id="filtroEstado">
+        <option value="">Todos los estados</option>
+        <option value="Encontrado">Solo Encontrados</option>
+        <option value="Perdido">Solo Perdidos</option>
+        <option value="Entregado">Solo Entregados</option>
+      </select>
+      <select id="filtroCategoria">
+        <option value="">Todas las categorías</option>
+        <option>Útiles escolares</option>
+        <option>Ropa / Accesorios</option>
+        <option>Electrónica</option>
+        <option>Contenedores / Comida</option>
+        <option>Otro</option>
+      </select>
+      <button id="btnLimpiarFiltros" type="button" class="btn btn-yellow" style="margin-top:0">Limpiar</button>
+    </div>
+    <div class="cat-grid" style="margin-top:12px">
+      <button class="cat-card cat-filter" data-cat="Útiles escolares" type="button"><span>✏️</span><b>Útiles</b><small>Plumas, libros, mochilas</small></button>
+      <button class="cat-card cat-filter" data-cat="Ropa / Accesorios" type="button"><span>🧥</span><b>Ropa</b><small>Suéteres, gorras</small></button>
+      <button class="cat-card cat-filter" data-cat="Electrónica" type="button"><span>📱</span><b>Electrónica</b><small>Cargadores, audífonos</small></button>
+      <button class="cat-card cat-filter" data-cat="Contenedores / Comida" type="button"><span>🍱</span><b>Comida</b><small>Termos, loncheras</small></button>
+    </div>
+  </div>
+  <div id="listaRegistros"></div>
+  <div class="card">
+    <button id="btnBorrarTodo" class="btn btn-danger" type="button">🗑️ Borrar todos los registros</button>
+    <p style="font-size:.82rem;color:#64748b">Esto borra los datos de este dispositivo. No se puede deshacer.</p>
+  </div>
+</div>
+
+<div id="view-help" class="hidden">
+  <div class="card card-yellow">
+    <h3>❓ Ayuda - UTECI Bachillerato</h3>
+    <div class="info-grid">
+      <div class="info-box"><b>😟 Perdí algo</b><p>1. Busca aquí por nombre o lugar.<br>2. Si lo ves, ve con tu maestro.<br>3. Describe detalles para comprobar que es tuyo.</p></div>
+      <div class="info-box"><b>🎒 Encontré algo</b><p>1. Tómale foto solo al objeto.<br>2. Regístralo con lugar y fecha.<br>3. Entrégalo en control escolar.</p></div>
+      <div class="info-box"><b>✅ Ya lo recuperé</b><p>Pide a quien lo registró que lo marque como Entregado, así ya no aparece como perdido.</p></div>
+      <div class="info-box"><b>🔒 Privacidad</b><p>No publicamos nombres completos, ni fotos de personas, ni datos de contacto. Solo iniciales.</p></div>
+    </div>
+    <button class="btn" type="button" data-go="form">Registrar un objeto ahora</button>
+    <button class="btn btn-yellow" type="button" data-go="list">Ver objetos perdidos</button>
+  </div>
+  <div class="card">
+    <h3>🏫 Sobre UTECI</h3>
+    <p style="font-size:.9rem;color:#475569;line-height:1.6">App creada para la comunidad de UTECI Bachillerato para que ningún objeto se pierda por mucho tiempo. Si tienes dudas, acércate a control escolar o a tu maestro encargado.</p>
+  </div>
+</div>
+
+</div>
+
 <nav class="nav">
-  <button id="tab-form" class="active" type="button">➕ Registrar</button>
-  <button id="tab-list" type="button">📋 Ver Objetos (<span id="count">0</span>)</button>
+  <button id="tab-home" class="active" type="button">🏠<br>Inicio<span></span></button>
+  <button id="tab-form" type="button">➕<br>Registrar<span></span></button>
+  <button id="tab-list" type="button">📋<br>Ver (<span id="count">0</span>)<span></span></button>
+  <button id="tab-search" type="button">🔍<br>Buscar<span></span></button>
+  <button id="tab-help" type="button">❓<br>Ayuda<span></span></button>
 </nav>
 
 <script>
-  'use strict';
-  const STORAGE_KEY = 'objetos_edu_v2';
-  const MAX_REGISTROS = 100;
-  const MAX_FOTO_BYTES = 1500000;
-  const TIPOS_PERMITIDOS = ['image/jpeg', 'image/png', 'image/webp'];
-
-  let registros = [];
-  try {
-    registros = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-    if (!Array.isArray(registros)) registros = [];
-  } catch (e) { registros = []; }
-
-  let imagenBase64 = '';
-  const $ = (id) => document.getElementById(id);
-
-  const hoy = new Date().toISOString().slice(0, 10);
-  $('fecha').value = hoy;
-  $('fecha').max = hoy;
-
-  function limpiarTexto(valor, max) {
-    return String(valor || '').replace(/\s+/g, ' ').trim().slice(0, max);
-  }
-
-  function procesarImagen(file) {
-    return new Promise((resolve, reject) => {
-      if (!TIPOS_PERMITIDOS.includes(file.type)) return reject(new Error('Solo se permiten fotos JPG, PNG o WebP.'));
-      if (file.size > MAX_FOTO_BYTES * 3) return reject(new Error('La foto es demasiado pesada. Usa una foto de menos de 4.5 MB.'));
-      const url = URL.createObjectURL(file);
-      const img = new Image();
-      img.onload = () => {
-        URL.revokeObjectURL(url);
-        const maxLado = 800;
-        const escala = Math.min(1, maxLado / Math.max(img.width, img.height));
-        const canvas = document.createElement('canvas');
-        canvas.width = Math.round(img.width * escala);
-        canvas.height = Math.round(img.height * escala);
-        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-        const resultado = canvas.toDataURL('image/jpeg', 0.75);
-        if (resultado.length > MAX_FOTO_BYTES * 1.4) return reject(new Error('La foto sigue siendo muy pesada despues de achicarla.'));
-        resolve(resultado);
-      };
-      img.onerror = () => reject(new Error('No se pudo leer esa foto.'));
-      img.src = url;
-    });
-  }
-
-  $('foto').addEventListener('change', async function(e) {
-    const file = e.target.files[0];
-    $('fotoError').textContent = '';
-    if (!file) { imagenBase64 = ''; $('preview').style.display = 'none'; return; }
-    try {
-      imagenBase64 = await procesarImagen(file);
-      const preview = $('preview');
-      preview.src = imagenBase64;
-      preview.style.display = 'block';
-    } catch (err) {
-      imagenBase64 = '';
-      $('preview').style.display = 'none';
-      $('fotoError').textContent = err.message;
-      e.target.value = '';
-    }
-  });
-
-  $('objForm').addEventListener('submit', function(e) {
-    e.preventDefault();
-    $('formError').textContent = '';
-    const fechaValor = $('fecha').value;
-    if (!fechaValor || fechaValor > hoy) {
-      $('formError').textContent = 'La fecha no puede ser en el futuro.';
-      return;
-    }
-    const nuevo = {
-      id: Date.now() + '-' + Math.random().toString(36).slice(2, 8),
-      estado: $('estado').value === 'Perdido' ? 'Perdido' : 'Encontrado',
-      foto: imagenBase64,
-      nombre: limpiarTexto($('nombre').value, 60),
-      categoria: limpiarTexto($('categoria').value, 30),
-      descripcion: limpiarTexto($('descripcion').value, 200),
-      material: limpiarTexto($('material').value, 80),
-      lugar: limpiarTexto($('lugar').value, 80),
-      fecha: fechaValor,
-      conservacion: ['Bueno','Regular','Dañado'].includes($('conservacion').value) ? $('conservacion').value : 'Bueno',
-      alumno: limpiarTexto($('alumno').value, 30)
+'use strict';
+const STORAGE_KEY = 'objetos_edu_v2';
+const MAX_REGISTROS = 100;
+const MAX_FOTO_BYTES = 1500000;
+const TIPOS_PERMITIDOS = ['image/jpeg', 'image/png', 'image/webp'];
+let registros = [];
+try {
+  registros = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+  if (!Array.isArray(registros)) registros = [];
+} catch (e) { registros = []; }
+let imagenBase64 = '';
+const $ = (id) => document.getElementById(id);
+const hoy = new Date().toISOString().slice(0, 10);
+$('fecha').value = hoy;
+$('fecha').max = hoy;
+function limpiarTexto(valor, max) {
+  return String(valor || '').replace(/\s+/g, ' ').trim().slice(0, max);
+}
+function procesarImagen(file) {
+  return new Promise((resolve, reject) => {
+    if (!TIPOS_PERMITIDOS.includes(file.type)) return reject(new Error('Solo se permiten fotos JPG, PNG o WebP.'));
+    if (file.size > MAX_FOTO_BYTES * 3) return reject(new Error('La foto es demasiado pesada. Usa una de menos de 4.5 MB.'));
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      const maxLado = 800;
+      const escala = Math.min(1, maxLado / Math.max(img.width, img.height));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(img.width * escala);
+      canvas.height = Math.round(img.height * escala);
+      canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+      const resultado = canvas.toDataURL('image/jpeg', 0.75);
+      if (resultado.length > MAX_FOTO_BYTES * 1.4) return reject(new Error('La foto sigue siendo muy pesada despues de achicarla.'));
+      resolve(resultado);
     };
-    if (!nuevo.nombre || !nuevo.lugar) {
-      $('formError').textContent = 'Faltan el nombre del objeto y el lugar.';
-      return;
-    }
-    if (registros.length >= MAX_REGISTROS) {
-      $('formError').textContent = 'Ya hay 100 registros. Borra algunos antes de agregar otro.';
-      return;
-    }
-    try {
-      registros.unshift(nuevo);
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(registros));
-    } catch (err) {
-      registros.shift();
-      $('formError').textContent = 'No hay espacio para guardar. Borra registros viejos e intenta de nuevo.';
-      return;
-    }
-    this.reset();
-    $('fecha').value = hoy;
+    img.onerror = () => reject(new Error('No se pudo leer esa foto.'));
+    img.src = url;
+  });
+}
+$('foto').addEventListener('change', async function(e) {
+  const file = e.target.files[0];
+  $('fotoError').textContent = '';
+  if (!file) { imagenBase64 = ''; $('preview').style.display = 'none'; return; }
+  try {
+    imagenBase64 = await procesarImagen(file);
+    const preview = $('preview');
+    preview.src = imagenBase64;
+    preview.style.display = 'block';
+  } catch (err) {
     imagenBase64 = '';
     $('preview').style.display = 'none';
-    renderLista();
-    switchTab('list');
-  });
-
-  function crearTarjeta(r) {
-    const card = document.createElement('div');
-    card.className = 'card';
-    const badge = document.createElement('span');
-    badge.className = 'badge ' + (r.estado === 'Perdido' ? 'perdido' : 'encontrado');
-    badge.textContent = r.estado;
-    const fecha = document.createElement('span');
-    fecha.style.cssText = 'font-size:0.8rem;color:#64748b;float:right';
-    fecha.textContent = r.fecha || '';
-    const titulo = document.createElement('h3');
-    titulo.style.margin = '8px 0 4px';
-    titulo.textContent = r.nombre || '';
-    const meta = document.createElement('div');
-    meta.style.cssText = 'font-size:0.85rem;color:#475569;margin-bottom:8px';
-    meta.textContent = (r.categoria || '') + ' • ' + (r.conservacion || '');
-    card.append(badge, fecha, titulo, meta);
-    if (r.foto && typeof r.foto === 'string' && r.foto.startsWith('data:image/')) {
-      const img = document.createElement('img');
-      img.src = r.foto;
-      img.alt = 'Foto de ' + (r.nombre || 'objeto');
-      img.style.cssText = 'width:100%;max-height:180px;object-fit:cover;border-radius:10px;margin-bottom:8px';
-      card.appendChild(img);
-    }
-    const pLugar = document.createElement('p');
-    pLugar.style.cssText = 'font-size:0.9rem;margin:4px 0';
-    pLugar.textContent = 'Lugar: ' + (r.lugar || '');
-    const pDet = document.createElement('p');
-    pDet.style.cssText = 'font-size:0.9rem;margin:4px 0';
-    pDet.textContent = 'Detalles: ' + (r.descripcion || '') + ' (' + (r.material || '') + ')';
-    card.append(pLugar, pDet);
-    if (r.alumno) {
-      const pAutor = document.createElement('p');
-      pAutor.style.cssText = 'font-size:0.85rem;color:#2563eb;margin-top:8px';
-      pAutor.textContent = 'Reportado por: ' + r.alumno;
-      card.appendChild(pAutor);
+    $('fotoError').textContent = err.message;
+    e.target.value = '';
+  }
+});
+$('objForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  $('formError').textContent = '';
+  const fechaValor = $('fecha').value;
+  if (!fechaValor || fechaValor > hoy) { $('formError').textContent = 'La fecha no puede ser en el futuro.'; return; }
+  const nuevo = {
+    id: Date.now() + '-' + Math.random().toString(36).slice(2, 8),
+    estado: $('estado').value === 'Perdido' ? 'Perdido' : 'Encontrado',
+    foto: imagenBase64,
+    nombre: limpiarTexto($('nombre').value, 60),
+    categoria: limpiarTexto($('categoria').value, 30),
+    descripcion: limpiarTexto($('descripcion').value, 200),
+    material: limpiarTexto($('material').value, 80),
+    lugar: limpiarTexto($('lugar').value, 80),
+    fecha: fechaValor,
+    conservacion: ['Bueno','Regular','Dañado'].includes($('conservacion').value) ? $('conservacion').value : 'Bueno',
+    alumno: limpiarTexto($('alumno').value, 30)
+  };
+  if (!nuevo.nombre || !nuevo.lugar) { $('formError').textContent = 'Faltan el nombre del objeto y el lugar.'; return; }
+  if (registros.length >= MAX_REGISTROS) { $('formError').textContent = 'Ya hay 100 registros. Borra algunos antes de agregar otro.'; return; }
+  try {
+    registros.unshift(nuevo);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(registros));
+  } catch (err) {
+    registros.shift();
+    $('formError').textContent = 'No hay espacio para guardar. Borra registros viejos e intenta de nuevo.';
+    return;
+  }
+  this.reset();
+  $('fecha').value = hoy;
+  imagenBase64 = '';
+  $('preview').style.display = 'none';
+  renderLista();
+  switchTab('list');
+});
+function crearTarjeta(r, compacto) {
+  const card = document.createElement('div');
+  card.className = 'card card-blue';
+  const top = document.createElement('div');
+  top.className = 'row';
+  const badge = document.createElement('span');
+  let etiqueta = r.estado === 'Perdido' ? '🔴 Perdido' : r.estado === 'Entregado' ? '✅ Entregado' : '🟢 Encontrado';
+  badge.className = 'badge ' + (r.estado === 'Perdido' ? 'perdido' : r.estado === 'Entregado' ? 'entregado' : 'encontrado');
+  badge.textContent = etiqueta;
+  const fecha = document.createElement('span');
+  fecha.className = 'chip';
+  fecha.textContent = '📅 ' + (r.fecha || '');
+  top.append(badge, fecha);
+  card.appendChild(top);
+  const titulo = document.createElement('h3');
+  titulo.style.margin = '12px 0 6px';
+  titulo.textContent = r.nombre || '';
+  card.appendChild(titulo);
+  const meta = document.createElement('div');
+  meta.style.cssText = 'display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px';
+  const c1 = document.createElement('span');
+  c1.className = 'badge badge-cat';
+  c1.textContent = r.categoria || '';
+  const c2 = document.createElement('span');
+  c2.className = 'badge';
+  c2.style.background = '#dbeafe';
+  c2.style.color = '#1e3a8a';
+  c2.textContent = r.conservacion || '';
+  meta.append(c1, c2);
+  card.appendChild(meta);
+  if (r.foto && typeof r.foto === 'string' && r.foto.indexOf('data:image/') === 0) {
+    const img = document.createElement('img');
+    img.src = r.foto;
+    img.alt = 'Foto de ' + (r.nombre || 'objeto');
+    img.className = 'obj-img';
+    card.appendChild(img);
+  }
+  const pLugar = document.createElement('p');
+  pLugar.style.cssText = 'font-size:.92rem;margin:4px 0';
+  pLugar.textContent = '📍 Lugar en UTECI: ' + (r.lugar || '');
+  const pDet = document.createElement('p');
+  pDet.style.cssText = 'font-size:.9rem;margin:4px 0;color:#475569';
+  pDet.textContent = 'Detalles: ' + (r.descripcion || '') + ' (' + (r.material || '') + ')';
+  card.append(pLugar, pDet);
+  if (r.alumno) {
+    const pAutor = document.createElement('p');
+    pAutor.style.cssText = 'font-size:.85rem;color:#1d4ed8;margin-top:10px;font-weight:700';
+    pAutor.textContent = '👤 Reportado por: ' + r.alumno;
+    card.appendChild(pAutor);
+  }
+  if (!compacto) {
+    const fila = document.createElement('div');
+    fila.className = 'btn-row';
+    if (r.estado !== 'Entregado') {
+      const btnEntregado = document.createElement('button');
+      btnEntregado.type = 'button';
+      btnEntregado.className = 'btn btn-green btn-small';
+      btnEntregado.textContent = '✅ Marcar como Entregado';
+      btnEntregado.addEventListener('click', () => {
+        if (confirm('¿Este objeto ya fue entregado a su dueño?')) {
+          const item = registros.find(x => x.id === r.id);
+          if (item) { item.estado = 'Entregado'; guardar(); renderLista(); }
+        }
+      });
+      fila.appendChild(btnEntregado);
     }
     const btnBorrar = document.createElement('button');
     btnBorrar.type = 'button';
     btnBorrar.className = 'btn btn-danger btn-small';
-    btnBorrar.textContent = 'Eliminar este registro';
+    btnBorrar.textContent = 'Eliminar';
     btnBorrar.addEventListener('click', () => {
       if (confirm('¿Eliminar este registro?')) {
         registros = registros.filter(x => x.id !== r.id);
@@ -260,49 +459,131 @@
         renderLista();
       }
     });
-    card.appendChild(btnBorrar);
-    return card;
+    fila.appendChild(btnBorrar);
+    card.appendChild(fila);
   }
-
-  function guardar() {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(registros)); }
-    catch (err) { alert('No se pudo guardar. El almacenamiento esta lleno.'); }
-  }
-
-  function renderLista() {
-    $('count').textContent = registros.length;
-    const cont = $('listaRegistros');
-    cont.replaceChildren();
-    if (registros.length === 0) {
-      const vacio = document.createElement('div');
-      vacio.className = 'card';
-      vacio.style.textAlign = 'center';
-      vacio.style.color = '#64748b';
-      vacio.textContent = 'Aun no hay objetos registrados.';
-      cont.appendChild(vacio);
-      return;
-    }
-    registros.forEach(r => cont.appendChild(crearTarjeta(r)));
-  }
-
-  function switchTab(tab) {
-    $('view-form').classList.toggle('hidden', tab !== 'form');
-    $('view-list').classList.toggle('hidden', tab !== 'list');
-    $('tab-form').classList.toggle('active', tab === 'form');
-    $('tab-list').classList.toggle('active', tab === 'list');
-  }
-
-  $('tab-form').addEventListener('click', () => switchTab('form'));
-  $('tab-list').addEventListener('click', () => switchTab('list'));
-  $('btnBorrarTodo').addEventListener('click', () => {
-    if (confirm('¿Borrar TODOS los registros de este dispositivo? No se puede deshacer.')) {
-      registros = [];
-      localStorage.removeItem(STORAGE_KEY);
-      renderLista();
-    }
+  return card;
+}
+function guardar() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(registros)); }
+  catch (err) { alert('No se pudo guardar. El almacenamiento esta lleno.'); }
+}
+function getFiltrados() {
+  const q = limpiarTexto($('busqueda').value, 60).toLowerCase();
+  const est = $('filtroEstado').value;
+  const cat = $('filtroCategoria').value;
+  return registros.filter(r => {
+    if (est && r.estado !== est) return false;
+    if (cat && r.categoria !== cat) return false;
+    if (!q) return true;
+    const texto = ((r.nombre || '') + ' ' + (r.lugar || '') + ' ' + (r.descripcion || '') + ' ' + (r.categoria || '')).toLowerCase();
+    return texto.includes(q);
   });
-
+}
+function actualizarStats() {
+  const total = registros.length;
+  const enc = registros.filter(r => r.estado === 'Encontrado').length;
+  const per = registros.filter(r => r.estado === 'Perdido').length;
+  const ent = registros.filter(r => r.estado === 'Entregado').length;
+  $('stat-total').textContent = total;
+  $('stat-encontrados').textContent = enc;
+  $('stat-perdidos').textContent = per;
+  $('stat-entregados').textContent = ent;
+  $('stat-total-home').textContent = total;
+  $('stat-encontrados-home').textContent = enc;
+  $('stat-perdidos-home').textContent = per;
+  $('stat-entregados-home').textContent = ent;
+  $('count').textContent = total;
+}
+function renderLista() {
+  actualizarStats();
+  const cont = $('listaRegistros');
+  cont.replaceChildren();
+  const lista = getFiltrados();
+  if (lista.length === 0) {
+    const vacio = document.createElement('div');
+    vacio.className = 'card empty';
+    const big = document.createElement('div');
+    big.className = 'empty-big';
+    big.textContent = '🔍';
+    const txt = document.createElement('div');
+    txt.textContent = registros.length === 0 ? 'Aun no hay objetos registrados en UTECI.' : 'No hay resultados con esos filtros.';
+    vacio.append(big, txt);
+    cont.appendChild(vacio);
+  } else {
+    lista.forEach(r => cont.appendChild(crearTarjeta(r, false)));
+  }
+  const home = $('ultimosHome');
+  home.replaceChildren();
+  if (registros.length === 0) {
+    const p = document.createElement('p');
+    p.style.color = '#64748b';
+    p.style.fontSize = '.88rem';
+    p.textContent = 'Aun no hay objetos. Se el primero en registrar uno.';
+    home.appendChild(p);
+  } else {
+    registros.slice(0, 3).forEach(r => home.appendChild(crearTarjeta(r, true)));
+  }
+}
+function switchTab(tab) {
+  const mapa = { home:'view-home', form:'view-form', list:'view-list', search:'view-list', help:'view-help' };
+  ['view-home','view-form','view-list','view-help'].forEach(id => {
+    $(id).classList.toggle('hidden', id !== mapa[tab]);
+  });
+  $('m-home').classList.toggle('active', tab === 'home');
+  $('m-form').classList.toggle('active', tab === 'form');
+  $('m-list').classList.toggle('active', tab === 'list');
+  $('m-search').classList.toggle('active', tab === 'search');
+  $('m-help').classList.toggle('active', tab === 'help');
+  $('tab-home').classList.toggle('active', tab === 'home');
+  $('tab-form').classList.toggle('active', tab === 'form');
+  $('tab-list').classList.toggle('active', tab === 'list');
+  $('tab-search').classList.toggle('active', tab === 'search');
+  $('tab-help').classList.toggle('active', tab === 'help');
+  if (tab === 'search') { setTimeout(() => $('busqueda').focus(), 100); }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+$('m-home').addEventListener('click', () => switchTab('home'));
+$('m-form').addEventListener('click', () => switchTab('form'));
+$('m-list').addEventListener('click', () => switchTab('list'));
+$('m-search').addEventListener('click', () => switchTab('search'));
+$('m-help').addEventListener('click', () => switchTab('help'));
+$('tab-home').addEventListener('click', () => switchTab('home'));
+$('tab-form').addEventListener('click', () => switchTab('form'));
+$('tab-list').addEventListener('click', () => switchTab('list'));
+$('tab-search').addEventListener('click', () => switchTab('search'));
+$('tab-help').addEventListener('click', () => switchTab('help'));
+document.querySelectorAll('[data-go]').forEach(btn => {
+  btn.addEventListener('click', () => switchTab(btn.getAttribute('data-go')));
+});
+$('btnVerLista').addEventListener('click', () => switchTab('list'));
+$('busqueda').addEventListener('input', renderLista);
+$('filtroEstado').addEventListener('change', renderLista);
+$('filtroCategoria').addEventListener('change', renderLista);
+document.querySelectorAll('.cat-filter').forEach(btn => {
+  btn.addEventListener('click', () => {
+    $('filtroCategoria').value = btn.getAttribute('data-cat');
+    document.querySelectorAll('.cat-filter').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    switchTab('list');
+    renderLista();
+  });
+});
+$('btnLimpiarFiltros').addEventListener('click', () => {
+  $('busqueda').value = '';
+  $('filtroEstado').value = '';
+  $('filtroCategoria').value = '';
+  document.querySelectorAll('.cat-filter').forEach(b => b.classList.remove('active'));
   renderLista();
+});
+$('btnBorrarTodo').addEventListener('click', () => {
+  if (confirm('¿Borrar TODOS los registros de este dispositivo? No se puede deshacer.')) {
+    registros = [];
+    localStorage.removeItem(STORAGE_KEY);
+    renderLista();
+  }
+});
+renderLista();
 </script>
 </body>
 </html>
