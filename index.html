@@ -93,16 +93,73 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue-500);background:
 .steps{margin:0;padding-left:18px;font-size:.9rem;line-height:1.6;color:#334155}
 .announce{background:var(--yellow-400);color:#1e3a8a;border-radius:16px;padding:13px 14px;font-weight:800;font-size:.88rem;display:flex;gap:10px;align-items:center}
 .announce small{display:block;font-weight:600;font-size:.78rem}
+/* LOGIN */
+.auth-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;background:linear-gradient(180deg,#1e3a8a,#1d4ed8)}
+.auth-card{width:100%;max-width:420px;background:white;border-radius:24px;padding:22px;border-bottom:6px solid var(--yellow-400);box-shadow:0 20px 40px rgba(0,0,0,.25)}
+.auth-logo{width:58px;height:58px;background:var(--yellow-400);color:#1e3a8a;border-radius:16px;display:grid;place-items:center;font-weight:900;font-size:1.5rem;margin:0 auto}
+.auth-tabs{display:flex;gap:8px;margin-top:16px}
+.auth-tabs button{flex:1;border:2px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;padding:11px;border-radius:999px;font-weight:900;cursor:pointer}
+.auth-tabs button.active{background:#1d4ed8;color:white;border-color:#1d4ed8}
+.link-btn{background:none;border:none;color:#1d4ed8;font-weight:800;cursor:pointer;padding:6px}
+.profile-chip{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.15);padding:5px 8px 5px 5px;border-radius:999px}
+.profile-avatar{width:30px;height:30px;background:var(--yellow-400);color:#1e3a8a;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:.85rem}
 </style>
 </head>
 <body>
 
+<!-- ===== PANTALLA DE INICIO DE SESIÓN ===== -->
+<div id="view-auth" class="auth-wrap">
+  <div class="auth-card">
+    <div class="auth-logo">U</div>
+    <h2 style="text-align:center;color:#1e3a8a;margin:14px 0 4px">UTECI Bachillerato</h2>
+    <p style="text-align:center;color:#64748b;font-size:.9rem;margin:0">Objetos Perdidos y Encontrados</p>
+
+    <div class="auth-tabs">
+      <button id="tab-login" class="active" type="button">Iniciar sesión</button>
+      <button id="tab-register" type="button">Crear cuenta</button>
+    </div>
+
+    <!-- LOGIN -->
+    <form id="formLogin" novalidate>
+      <label for="loginEmail">Gmail</label>
+      <input type="email" id="loginEmail" placeholder="Ej. tu.nombre@gmail.com" autocomplete="email" required />
+      <label for="loginPass">Contraseña</label>
+      <input type="password" id="loginPass" placeholder="Tu contraseña" autocomplete="current-password" required />
+      <div id="loginError" class="error" role="alert"></div>
+      <button type="submit" class="btn">Entrar a UTECI →</button>
+      <p style="text-align:center;font-size:.85rem;color:#64748b">¿No tienes cuenta? <button type="button" class="link-btn" id="goRegister">Crear cuenta</button></p>
+    </form>
+
+    <!-- CREAR CUENTA -->
+    <form id="formRegister" class="hidden" novalidate>
+      <label for="regNombre">Nombre</label>
+      <input type="text" id="regNombre" placeholder="Ej. Susan M." maxlength="40" autocomplete="name" required />
+      <label for="regEmail">Gmail</label>
+      <input type="email" id="regEmail" placeholder="Ej. tu.nombre@gmail.com" autocomplete="email" required />
+      <label for="regPass">Crea tu contraseña</label>
+      <input type="password" id="regPass" placeholder="Mínimo 6 caracteres" autocomplete="new-password" required />
+      <label for="regPass2">Repite tu contraseña</label>
+      <input type="password" id="regPass2" placeholder="Repítela" autocomplete="new-password" required />
+      <div id="regError" class="error" role="alert"></div>
+      <button type="submit" class="btn btn-yellow">Crear mi cuenta →</button>
+      <p style="text-align:center;font-size:.85rem;color:#64748b">¿Ya tienes cuenta? <button type="button" class="link-btn" id="goLogin">Iniciar sesión</button></p>
+    </form>
+    <p style="text-align:center;font-size:.78rem;color:#94a3b8;margin-top:10px">Tu cuenta queda guardada solo en este dispositivo.</p>
+  </div>
+</div>
+
+<!-- ===== APP (lo que ya tenías) ===== -->
+<div id="view-app" class="hidden">
 <div class="topbar">
   <div class="topbar-left">
     <div class="logo">U</div>
     <div><b>UTECI BACHILLERATO</b><small>Objetos Perdidos y Encontrados</small></div>
   </div>
-  <div class="topbar-right">📦 UTECI</div>
+  <div class="profile-chip">
+    <div class="profile-avatar" id="profileAvatar">S</div>
+    <div style="line-height:1.1"><b id="profileName" style="font-size:.8rem">Usuario</b><br><small id="profileEmail" style="font-size:.68rem;opacity:.85"></small></div>
+    <button id="btnLogout" type="button" style="background:white;border:none;border-radius:999px;padding:6px 9px;font-weight:800;color:#1e3a8a;cursor:pointer;font-size:.7rem">Salir</button>
+  </div>
 </div>
 
 <nav class="menu-top">
@@ -282,17 +339,20 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue-500);background:
 
 </div>
 
-<nav class="nav">
+<nav class="nav" id="bottomNav">
   <button id="tab-home" class="active" type="button">🏠<br>Inicio<span></span></button>
   <button id="tab-form" type="button">➕<br>Registrar<span></span></button>
   <button id="tab-list" type="button">📋<br>Ver (<span id="count">0</span>)<span></span></button>
   <button id="tab-search" type="button">🔍<br>Buscar<span></span></button>
   <button id="tab-help" type="button">❓<br>Ayuda<span></span></button>
 </nav>
+</div>
 
 <script>
 'use strict';
 const STORAGE_KEY = 'objetos_edu_v2';
+const USERS_KEY = 'uteci_users_v1';
+const SESSION_KEY = 'uteci_session_v1';
 const MAX_REGISTROS = 100;
 const MAX_FOTO_BYTES = 1500000;
 const TIPOS_PERMITIDOS = ['image/jpeg', 'image/png', 'image/webp'];
@@ -306,6 +366,87 @@ const $ = (id) => document.getElementById(id);
 const hoy = new Date().toISOString().slice(0, 10);
 $('fecha').value = hoy;
 $('fecha').max = hoy;
+
+// ===== LOGIN / CUENTA =====
+function getUsers(){ try{ const u=JSON.parse(localStorage.getItem(USERS_KEY)||'[]'); return Array.isArray(u)?u:[] }catch(e){ return [] } }
+function saveUsers(u){ localStorage.setItem(USERS_KEY, JSON.stringify(u)); }
+function showAuthTab(mode){
+  $('tab-login').classList.toggle('active', mode==='login');
+  $('tab-register').classList.toggle('active', mode==='register');
+  $('formLogin').classList.toggle('hidden', mode!=='login');
+  $('formRegister').classList.toggle('hidden', mode!=='register');
+}
+$('tab-login').addEventListener('click',()=>showAuthTab('login'));
+$('tab-register').addEventListener('click',()=>showAuthTab('register'));
+$('goRegister').addEventListener('click',()=>showAuthTab('register'));
+$('goLogin').addEventListener('click',()=>showAuthTab('login'));
+
+function enterApp(user){
+  localStorage.setItem(SESSION_KEY, JSON.stringify({email:user.email, nombre:user.nombre}));
+  $('profileName').textContent = user.nombre || 'Usuario';
+  $('profileEmail').textContent = user.email || '';
+  $('profileAvatar').textContent = (user.nombre||'U').trim().charAt(0).toUpperCase();
+  // Autollenar iniciales en el formulario
+  if(!$('alumno').value){
+    const partes=(user.nombre||'').trim().split(/\s+/);
+    if(partes.length>=2) $('alumno').value = partes[0].charAt(0)+'.'+partes[1].charAt(0)+'.';
+    else if(partes[0]) $('alumno').value = partes[0].charAt(0)+'.';
+  }
+  $('view-auth').classList.add('hidden');
+  $('view-app').classList.remove('hidden');
+  document.body.style.paddingBottom='92px';
+  switchTab('home');
+  renderLista();
+}
+function showAuth(){
+  $('view-auth').classList.remove('hidden');
+  $('view-app').classList.add('hidden');
+  document.body.style.paddingBottom='0px';
+}
+$('formRegister').addEventListener('submit',function(e){
+  e.preventDefault();
+  $('regError').textContent='';
+  const nombre=$('regNombre').value.trim();
+  const email=$('regEmail').value.trim().toLowerCase();
+  const pass=$('regPass').value;
+  const pass2=$('regPass2').value;
+  if(!nombre){ $('regError').textContent='Pon tu nombre.'; return; }
+  if(!email || !email.includes('@') || !email.endsWith('.com') && !email.includes('.')){ $('regError').textContent='Pon un Gmail válido.'; return; }
+  if(pass.length<6){ $('regError').textContent='La contraseña debe tener mínimo 6 caracteres.'; return; }
+  if(pass!==pass2){ $('regError').textContent='Las contraseñas no coinciden.'; return; }
+  const users=getUsers();
+  if(users.find(u=>u.email===email)){ $('regError').textContent='Ese Gmail ya tiene cuenta. Inicia sesión.'; showAuthTab('login'); return; }
+  const nuevo={nombre,email,pass};
+  users.push(nuevo); saveUsers(users);
+  this.reset();
+  enterApp(nuevo);
+});
+$('formLogin').addEventListener('submit',function(e){
+  e.preventDefault();
+  $('loginError').textContent='';
+  const email=$('loginEmail').value.trim().toLowerCase();
+  const pass=$('loginPass').value;
+  const user=getUsers().find(u=>u.email===email);
+  if(!user){ $('loginError').textContent='Ese Gmail no tiene cuenta. Crea una cuenta.'; return; }
+  if(user.pass!==pass){ $('loginError').textContent='Contraseña incorrecta.'; return; }
+  enterApp(user);
+});
+$('btnLogout').addEventListener('click',()=>{
+  if(confirm('¿Cerrar sesión?')){
+    localStorage.removeItem(SESSION_KEY);
+    showAuth();
+    showAuthTab('login');
+  }
+});
+// Si ya inició sesión antes, entra directo
+try{
+  const ses=JSON.parse(localStorage.getItem(SESSION_KEY)||'null');
+  if(ses && ses.email){
+    const user=getUsers().find(u=>u.email===ses.email);
+    if(user) enterApp(user); else showAuth();
+  } else showAuth();
+}catch(e){ showAuth(); }
+
 function limpiarTexto(valor, max) {
   return String(valor || '').replace(/\s+/g, ' ').trim().slice(0, max);
 }
