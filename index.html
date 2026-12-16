@@ -53,9 +53,8 @@ input,select,textarea{width:100%;padding:12px;border:2px solid #bfdbfe;border-ra
     <div class="auth-logo">U</div>
     <h2 style="text-align:center;color:#1e3a8a;margin:12px 0 4px">UTECI Bachillerato</h2>
     <p style="text-align:center;color:#64748b;margin:0">Objetos Perdidos y Encontrados</p>
-    <div class="cred-box">🎓 Credencial oficial UTECI<br><b>CLAVE: EMS 3/360</b> • <b>RVOE: 24/1674</b></div>
+    <div class="cred-box">🎓 Credencial oficial UTECI<br>Escribe los datos tal como están en tu credencial.</div>
 
-    <!-- BOTONES QUE YA SÍ SIRVEN -->
     <div class="auth-tabs">
       <button type="button" id="tab-login" class="active" onclick="showAuthTab('login')">Iniciar sesión</button>
       <button type="button" id="tab-register" onclick="showAuthTab('register')">Crear cuenta</button>
@@ -63,31 +62,31 @@ input,select,textarea{width:100%;padding:12px;border:2px solid #bfdbfe;border-ra
     </div>
 
     <form id="formLogin" onsubmit="return false">
-      <label>CLAVE</label><input id="loginClave" placeholder="EMS 3/360">
-      <label>RVOE</label><input id="loginRvoe" placeholder="24/1674">
-      <label>PIN</label><input id="loginPin" type="password" placeholder="Tu PIN" inputmode="numeric">
+      <label>CLAVE</label><input id="loginClave" placeholder="Escribe tu CLAVE">
+      <label>RVOE</label><input id="loginRvoe" placeholder="Escribe tu RVOE">
+      <label>PIN</label><input id="loginPin" type="password" placeholder="Escribe tu PIN" inputmode="numeric">
       <div id="loginError" class="error"></div>
       <button type="button" class="btn" onclick="hacerLogin()">Entrar a UTECI →</button>
       <p style="text-align:center"><button type="button" onclick="showAuthTab('register')" style="background:none;border:none;color:#1d4ed8;font-weight:800;cursor:pointer">¿No tienes cuenta? Crear cuenta</button></p>
     </form>
 
     <form id="formRegister" class="hidden" onsubmit="return false">
-      <label>Nombre</label><input id="regNombre" placeholder="Ej. Susan M.">
-      <label>CLAVE</label><input id="regClave" placeholder="EMS 3/360">
-      <label>RVOE</label><input id="regRvoe" placeholder="24/1674">
-      <label>Crea tu PIN</label><input id="regPin" type="password" placeholder="4 dígitos" inputmode="numeric">
-      <label>Repite tu PIN</label><input id="regPin2" type="password" placeholder="Repítelo" inputmode="numeric">
+      <label>Nombre</label><input id="regNombre" placeholder="Escribe tu nombre">
+      <label>CLAVE</label><input id="regClave" placeholder="Escribe tu CLAVE">
+      <label>RVOE</label><input id="regRvoe" placeholder="Escribe tu RVOE">
+      <label>Crea tu PIN</label><input id="regPin" type="password" placeholder="Escribe tu PIN" inputmode="numeric">
+      <label>Repite tu PIN</label><input id="regPin2" type="password" placeholder="Repite tu PIN" inputmode="numeric">
       <div id="regError" class="error"></div>
       <button type="button" class="btn btn-yellow" onclick="hacerRegistro()">Crear mi cuenta →</button>
       <p style="text-align:center"><button type="button" onclick="showAuthTab('login')" style="background:none;border:none;color:#1d4ed8;font-weight:800;cursor:pointer">¿Ya tienes cuenta? Iniciar sesión</button></p>
     </form>
 
     <form id="formTeacher" class="hidden" onsubmit="return false">
-      <label>Nombre del maestro</label><input id="teacherNombre" placeholder="Ej. Profe García">
-      <label>PIN de supervisión</label><input id="teacherPin" type="password" placeholder="7667" inputmode="numeric">
+      <label>Nombre del maestro</label><input id="teacherNombre" placeholder="Escribe tu nombre">
+      <label>PIN de supervisión</label><input id="teacherPin" type="password" placeholder="Escribe tu PIN de supervisión" inputmode="numeric">
       <div id="teacherError" class="error"></div>
       <button type="button" class="btn" onclick="hacerMaestro()">Entrar como maestro 👨‍🏫</button>
-      <p style="text-align:center;font-size:.82rem;color:#64748b">PIN de supervisión: 7667</p>
+      <p style="text-align:center;font-size:.82rem;color:#64748b">Solo maestros de UTECI.</p>
     </form>
   </div>
 </div>
@@ -141,7 +140,7 @@ input,select,textarea{width:100%;padding:12px;border:2px solid #bfdbfe;border-ra
   <div class="card"><button class="btn" style="background:#dc2626" onclick="borrarTodo()">🗑️ Borrar todos</button></div>
 </div>
 <div id="view-teacher" class="hidden"><div class="card"><h3>👨‍🏫 Supervisión de Maestros</h3><p>Bienvenido/a, <b id="teacherNameLabel">Maestro</b>. Puedes marcar entregado y borrar.</p><div class="stats"><div class="stat"><b id="stat-total-t">0</b><br>TOTAL</div><div class="stat"><b id="stat-encontrados-t">0</b><br>ENCONTRADOS</div><div class="stat"><b id="stat-perdidos-t">0</b><br>PERDIDOS</div><div class="stat"><b id="stat-entregados-t">0</b><br>ENTREGADOS</div></div><button class="btn" style="background:#dc2626" onclick="cerrarSupervision()">Cerrar supervisión</button></div><div id="listaMaestro"></div></div>
-<div id="view-help" class="hidden"><div class="card"><h3>❓ Ayuda</h3><p>Perdí algo: busca por nombre o lugar.<br>Encontré algo: regístralo y entrégalo en control escolar.<br>Privacidad: solo iniciales. CLAVE EMS 3/360 • RVOE 24/1674</p><button class="btn" onclick="switchTab('form')">Registrar ahora</button></div></div>
+<div id="view-help" class="hidden"><div class="card"><h3>❓ Ayuda</h3><p>Perdí algo: busca por nombre o lugar.<br>Encontré algo: regístralo y entrégalo en control escolar.<br>Privacidad: solo iniciales.</p><button class="btn" onclick="switchTab('form')">Registrar ahora</button></div></div>
 </div>
 <nav class="nav"><button id="tab-home" class="active" onclick="switchTab('home')">🏠<br>Inicio</button><button id="tab-form" onclick="switchTab('form')">➕<br>Registrar</button><button id="tab-list" onclick="switchTab('list')">📋<br>Ver (<span id="count">0</span>)</button><button id="tab-search" onclick="switchTab('search')">🔍<br>Buscar</button><button id="tab-help" onclick="switchTab('help')">❓<br>Ayuda</button></nav>
 </div>
@@ -178,8 +177,8 @@ function hacerRegistro(){
   const nombre=$('regNombre').value.trim(), clave=norm($('regClave').value), rvoe=norm($('regRvoe').value), pin=$('regPin').value.trim(), pin2=$('regPin2').value.trim();
   if(!nombre){$('regError').textContent='Pon tu nombre.';return;}
   if(groseria(nombre)){ $('regError').textContent='Palabra no permitida.';return;}
-  if(clave!==CLAVE_OFICIAL){$('regError').textContent='CLAVE incorrecta. Debe ser EMS 3/360.';return;}
-  if(rvoe!==RVOE_OFICIAL){$('regError').textContent='RVOE incorrecto. Debe ser 24/1674.';return;}
+  if(clave!==CLAVE_OFICIAL){$('regError').textContent='CLAVE incorrecta. Revisa tu credencial.';return;}
+  if(rvoe!==RVOE_OFICIAL){$('regError').textContent='RVOE incorrecto. Revisa tu credencial.';return;}
   if(pin.length<4){$('regError').textContent='PIN mínimo 4 dígitos.';return;}
   if(pin!==pin2){$('regError').textContent='Los PIN no coinciden.';return;}
   const users=getUsers(); const id=clave+'|'+rvoe+'|'+pin;
@@ -189,16 +188,16 @@ function hacerRegistro(){
 }
 function hacerLogin(){
   const clave=norm($('loginClave').value), rvoe=norm($('loginRvoe').value), pin=$('loginPin').value.trim();
-  if(clave!==CLAVE_OFICIAL){$('loginError').textContent='CLAVE incorrecta. Debe ser EMS 3/360.';return;}
-  if(rvoe!==RVOE_OFICIAL){$('loginError').textContent='RVOE incorrecto. Debe ser 24/1674.';return;}
+  if(clave!==CLAVE_OFICIAL){$('loginError').textContent='CLAVE incorrecta. Revisa tu credencial.';return;}
+  if(rvoe!==RVOE_OFICIAL){$('loginError').textContent='RVOE incorrecto. Revisa tu credencial.';return;}
   const u=getUsers().find(x=>x.clave===clave&&x.rvoe===rvoe&&x.pin===pin);
-  if(!u){$('loginError').textContent='PIN incorrecto o cuenta no creada. Crea tu cuenta primero.';return;}
+  if(!u){$('loginError').textContent='Datos incorrectos o cuenta no creada. Crea tu cuenta primero.';return;}
   enterApp(u.nombre,false);
 }
 function hacerMaestro(){
   const nombre=$('teacherNombre').value.trim(), pin=$('teacherPin').value.trim();
   if(!nombre){$('teacherError').textContent='Pon tu nombre.';return;}
-  if(pin!==PIN_MAESTRO){$('teacherError').textContent='PIN incorrecto. Es 7667.';return;}
+  if(pin!==PIN_MAESTRO){$('teacherError').textContent='PIN de supervisión incorrecto.';return;}
   $('teacherNameLabel').textContent=nombre; enterApp(nombre,true);
 }
 function cerrarSesion(){ if(confirm('¿Cerrar sesión?')){localStorage.removeItem('uteci_session_v1'); esMaestro=false; $('view-auth').classList.remove('hidden'); $('view-app').classList.add('hidden'); showAuthTab('login');}}
